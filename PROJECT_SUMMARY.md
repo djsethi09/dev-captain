@@ -1,8 +1,8 @@
-# Cline Captain - Project Implementation Summary
+# Dev Captain - Project Implementation Summary
 
 ## 🎯 Project Overview
 
-**Cline Captain** is a comprehensive AI development workflow system specifically designed for Cline + VS Code integration. It provides systematic workflows for the complete development lifecycle, from requirements gathering to implementation and project management.
+**Dev Captain** is a comprehensive AI development workflow system specifically designed for Cline + VS Code integration. It provides systematic workflows for the complete development lifecycle, from requirements gathering to implementation and project management.
 
 ## ✅ Implementation Status: COMPLETE
 
@@ -25,11 +25,11 @@ All major components have been successfully implemented and tested:
 3. **✅ Cline Integration**
    - **MCP Tools**: Complete Model Context Protocol integration
    - **5 MCP Tools Implemented**:
-     - `cline_captain_execute` - Execute any workflow
-     - `cline_captain_status` - Get project status
-     - `cline_captain_specs` - Manage specifications
-     - `cline_captain_analyze` - Run analysis
-     - `cline_captain_help` - Get help information
+     - `dev_captain_execute` - Execute any workflow
+     - `dev_captain_status` - Get project status
+     - `dev_captain_specs` - Manage specifications
+     - `dev_captain_analyze` - Run analysis
+     - `dev_captain_help` - Get help information
    - **Configuration Management**: Automatic MCP setup for Cline
 
 4. **✅ VS Code Extension**
@@ -84,7 +84,7 @@ All major components have been successfully implemented and tested:
 ## 🏗️ Architecture
 
 ```
-Cline Captain Architecture:
+Dev Captain Architecture:
 
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   VS Code       │    │      CLI        │    │     Cline       │
@@ -115,7 +115,7 @@ Cline Captain Architecture:
 ## 📁 Project Structure
 
 ```
-cline-captain/
+dev-captain/
 ├── package.json                 # NPM package configuration
 ├── extension.js                 # VS Code extension entry point
 ├── README.md                    # Main documentation
@@ -152,7 +152,7 @@ All core commands tested and working:
 ```bash
 # ✅ Initialization
 cc initialize
-# Output: Workspace initialized at .cline-captain/
+# Output: Workspace initialized at .dev-captain/
 
 # ✅ Analysis
 cc analyze --depth=quick
@@ -164,7 +164,7 @@ cc create-spec "user-authentication" -d "JWT-based authentication"
 
 # ✅ Status Tracking
 cc status --format=summary
-# Output: PROJECT: cline-captain (nodejs), SPECS: 1 total, PROGRESS: 5% overall
+# Output: PROJECT: dev-captain (nodejs), SPECS: 1 total, PROGRESS: 5% overall
 
 # ✅ Help System
 cc --help
@@ -216,9 +216,9 @@ While the core system is complete, potential enhancements include:
 
 ## 🚀 Ready for Use
 
-Cline Captain is now **production-ready** and can be:
+Dev Captain is now **production-ready** and can be:
 
-1. **Published to NPM**: Ready for `npm install -g @djsethi09/cline-captain`
+1. **Published to NPM**: Ready for `npm install -g @djsethi09/dev-captain`
 2. **VS Code Marketplace**: Extension ready for publication
 3. **GitHub Release**: Complete repository ready for open source release
 4. **Documentation Site**: All documentation ready for hosting
@@ -234,4 +234,4 @@ Cline Captain is now **production-ready** and can be:
 
 ---
 
-**Cline Captain is complete and ready to transform AI-assisted development workflows!** 🚀
+**Dev Captain is complete and ready to transform AI-assisted development workflows!** 🚀

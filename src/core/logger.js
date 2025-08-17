@@ -3,11 +3,11 @@ const fs = require('fs-extra');
 const path = require('path');
 
 /**
- * Logging System for Cline Captain
+ * Logging System for Dev Captain
  * Provides structured logging with different levels and output formats
  */
 class Logger {
-	constructor(module = 'ClineCaptain') {
+	constructor(module = 'DevCaptain') {
 		this.module = module;
 		this.logLevel = process.env.CLINE_CAPTAIN_LOG_LEVEL || 'info';
 		this.logFile = null;

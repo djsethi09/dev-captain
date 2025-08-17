@@ -5,7 +5,7 @@ const path = require('path');
 const chalk = require('chalk');
 
 /**
- * Build Script for Cline Captain
+ * Build Script for Dev Captain
  * Handles build preparation and validation
  */
 

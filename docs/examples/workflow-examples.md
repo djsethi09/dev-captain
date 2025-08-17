@@ -1,6 +1,6 @@
 # Workflow Examples
 
-This document provides practical examples of using Cline Captain for common development scenarios.
+This document provides practical examples of using Dev Captain for common development scenarios.
 
 ## Example 1: Adding User Authentication
 
@@ -33,7 +33,7 @@ dc create-spec "user-authentication" \
 
 #### 3. Review Generated Specification
 
-The specification will be created at `.cline-captain/specs/user-authentication.md`:
+The specification will be created at `.dev-captain/specs/user-authentication.md`:
 
 ```markdown
 # Feature Specification: user-authentication
@@ -114,7 +114,7 @@ dc create-spec "api-performance-optimization" \
 
 #### 3. Review Analysis Report
 
-Check the generated analysis report in `.cline-captain/docs/analysis-*.md` for:
+Check the generated analysis report in `.dev-captain/docs/analysis-*.md` for:
 
 - Performance recommendations
 - Architecture patterns
@@ -285,10 +285,10 @@ dc create-spec "team-onboarding" \
 
 New team members can review:
 
-- `.cline-captain/docs/project-overview.md` - Project structure and technologies
-- `.cline-captain/docs/analysis-*.md` - Codebase insights
-- `.cline-captain/specs/` - Feature specifications
-- `.cline-captain/dc.md` - Complete reference guide
+- `.dev-captain/docs/project-overview.md` - Project structure and technologies
+- `.dev-captain/docs/analysis-*.md` - Codebase insights
+- `.dev-captain/specs/` - Feature specifications
+- `.dev-captain/dc.md` - Complete reference guide
 
 #### 4. Interactive Exploration
 
@@ -368,25 +368,25 @@ Interactive mode will prompt for:
 
 Adcess through Command Palette (`Ctrl+Shift+P`):
 
-- Type "Cline Captain" to see available commands
+- Type "Dev Captain" to see available commands
 - Use for quick adcess without terminal
 
 ### Cline AI Assistant
 
 Use natural language with Cline:
 
-- "Analyze this project with Cline Captain"
+- "Analyze this project with Dev Captain"
 - "Create a specification for user authentication"
 - "Show me the project status"
 
 ### Git Integration
 
-Consider adding `.cline-captain/` to your repository:
+Consider adding `.dev-captain/` to your repository:
 
 ```bash
 # Add to version control
-git add .cline-captain/
-git commit -m "Add Cline Captain workspace configuration"
+git add .dev-captain/
+git commit -m "Add Dev Captain workspace configuration"
 ```
 
 ## Troubleshooting Common Scenarios
@@ -405,7 +405,7 @@ dc analyze --focus=architecture,dependencies
 
 ### Multiple Team Members
 
-- Share `.cline-captain/config.yaml` configuration
+- Share `.dev-captain/config.yaml` configuration
 - Keep specifications in version control
 - Use consistent naming conventions
 
@@ -421,4 +421,4 @@ dc status --format=json
 
 ---
 
-These examples demonstrate how Cline Captain can be integrated into various development workflows to improve planning, implementation, and project management.
+These examples demonstrate how Dev Captain can be integrated into various development workflows to improve planning, implementation, and project management.

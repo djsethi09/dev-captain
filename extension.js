@@ -74,61 +74,61 @@ function registerCommands(context) {
 	const commands = [
 		// Project Setup & Analysis
 		{
-			command: 'cline-captain.initialize',
+			command: 'dev-captain.initialize',
 			handler: handleInitialize,
 		},
 		{
-			command: 'cline-captain.analyze',
+			command: 'dev-captain.analyze',
 			handler: handleAnalyze,
 		},
 		{
-			command: 'cline-captain.setup-docs',
+			command: 'dev-captain.setup-docs',
 			handler: handleSetupDocs,
 		},
 
 		// Requirements & Planning
 		{
-			command: 'cline-captain.create-spec',
+			command: 'dev-captain.create-spec',
 			handler: handleCreateSpec,
 		},
 		{
-			command: 'cline-captain.create-adr',
+			command: 'dev-captain.create-adr',
 			handler: handleCreateADR,
 		},
 		{
-			command: 'cline-captain.create-stories',
+			command: 'dev-captain.create-stories',
 			handler: handleCreateStories,
 		},
 		{
-			command: 'cline-captain.research',
+			command: 'dev-captain.research',
 			handler: handleResearch,
 		},
 
 		// Implementation
 		{
-			command: 'cline-captain.implement',
+			command: 'dev-captain.implement',
 			handler: handleImplement,
 		},
 		{
-			command: 'cline-captain.focus',
+			command: 'dev-captain.focus',
 			handler: handleFocus,
 		},
 		{
-			command: 'cline-captain.review',
+			command: 'dev-captain.review',
 			handler: handleReview,
 		},
 
 		// Management
 		{
-			command: 'cline-captain.status',
+			command: 'dev-captain.status',
 			handler: handleStatus,
 		},
 		{
-			command: 'cline-captain.sync-issues',
+			command: 'dev-captain.sync-issues',
 			handler: handleSyncIssues,
 		},
 		{
-			command: 'cline-captain.update-roadmap',
+			command: 'dev-captain.update-roadmap',
 			handler: handleUpdateRoadmap,
 		},
 	];

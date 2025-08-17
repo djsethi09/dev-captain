@@ -6,7 +6,7 @@ const { StatusWorkflow } = require('../workflows/status');
 
 /**
  * Command Registry and Execution Engine
- * Central hub for all Cline Captain commands and workflows
+ * Central hub for all Dev Captain commands and workflows
  */
 class Commander {
 	constructor(workspaceManager) {

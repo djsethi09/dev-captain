@@ -11,7 +11,7 @@ Dev Captain transforms your development workflow by providing:
 - **📋 Systematic Workflows** - Structured approaches to common development tasks
 - **🏗️ Complete Lifecycle Coverage** - From requirements to deployment
 - **🔍 Documentation & Tracking** - Organized outputs and progress tracking
-- **🤖 AI-Assistant Compatible** - Works with any AI assistant (Claude, ChatGPT, Cline, etc.)
+- **🤖 AI-Assistant Compatible** - Works with any AI assistant (Claude, ChatGPT, Cursor AI, etc.)
 
 Instead of ad-hoc development, Dev Captain provides proven workflows for:
 
@@ -110,15 +110,15 @@ After installation, Dev Captain creates an organized workspace:
 ├── specs/              # Feature specifications
 ├── workflows/          # Custom workflow definitions
 ├── mcp/               # Model Context Protocol configurations
-└── cc.md              # Complete reference guide
+└── dc.md              # Complete reference guide
 ```
 
-## 🤖 Cline Integration Features
+## 🤖 AI Assistant Integration Features
 
 ### MCP Tool Integration
 
 - Custom tools for workflow execution
-- Seamless command routing through Cline
+- Seamless command routing through AI assistants
 - Context-aware AI assistance
 
 ### VS Code Extension
@@ -136,14 +136,14 @@ After installation, Dev Captain creates an organized workspace:
 
 ## 🔧 Configuration
 
-Cline Captain can be configured through VS Code settings:
+Dev Captain can be configured through VS Code settings:
 
 ```json
 {
-	"cline-captain.autoInitialize": true,
-	"cline-captain.workflowDirectory": ".cline-captain",
-	"cline-captain.enableMCP": true,
-	"cline-captain.defaultWorkflows": ["tdd", "documentation", "review"]
+	"dev-captain.autoInitialize": true,
+	"dev-captain.workflowDirectory": ".dev-captain",
+	"dev-captain.enableMCP": true,
+	"dev-captain.defaultWorkflows": ["tdd", "documentation", "review"]
 }
 ```
 
@@ -169,8 +169,8 @@ Cline Captain can be configured through VS Code settings:
 
 ```bash
 # Clone and test locally
-git clone https://github.com/djsethi09/cline-captain.git
-cd cline-captain
+git clone https://github.com/djsethi09/dev-captain.git
+cd dev-captain
 npm install
 npm run build
 

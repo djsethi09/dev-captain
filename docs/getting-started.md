@@ -1,12 +1,12 @@
-# Getting Started with Cline Captain
+# Getting Started with Dev Captain
 
-Welcome to Cline Captain! This guide will help you get up and running with the AI development workflow system designed specifically for Cline + VS Code.
+Welcome to Dev Captain! This guide will help you get up and running with the AI development workflow system designed specifically for Cline + VS Code.
 
 ## Quick Start
 
 ### 1. Installation
 
-Install Cline Captain in your project:
+Install Dev Captain in your project:
 
 ```bash
 # Using npx (recommended)
@@ -18,7 +18,7 @@ npm install -g @djsethi09/dev-captain
 
 ### 2. Initialize Your Project
 
-Navigate to your project directory and initialize Cline Captain:
+Navigate to your project directory and initialize Dev Captain:
 
 ```bash
 cd your-project
@@ -27,7 +27,7 @@ dc initialize
 
 This will:
 
-- ✅ Create `.cline-captain/` directory structure
+- ✅ Create `.dev-captain/` directory structure
 - ✅ Analyze your project type and frameworks
 - ✅ Generate initial documentation
 - ✅ Set up MCP configuration for Cline integration
@@ -143,10 +143,10 @@ This provides a menu-driven interface for:
 
 ## Directory Structure
 
-After initialization, Cline Captain creates:
+After initialization, Dev Captain creates:
 
 ```
-.cline-captain/
+.dev-captain/
 ├── config.yaml              # Project configuration
 ├── dc.md                    # Main reference guide
 ├── commands/                # Available commands
@@ -168,7 +168,7 @@ After initialization, Cline Captain creates:
 
 ### Setup Commands
 
-- `dc initialize` - Set up Cline Captain workspace
+- `dc initialize` - Set up Dev Captain workspace
 - `dc install` - Install and configure for current workspace
 
 ### Analysis Commands
@@ -190,7 +190,7 @@ After initialization, Cline Captain creates:
 
 ## Configuration
 
-Customize Cline Captain by editing `.cline-captain/config.yaml`:
+Customize Dev Captain by editing `.dev-captain/config.yaml`:
 
 ```yaml
 version: '1.0.0'
@@ -211,30 +211,30 @@ integrations:
 
 ## VS Code Integration
 
-Cline Captain provides VS Code commands adcessible via Command Palette (`Ctrl+Shift+P`):
+Dev Captain provides VS Code commands adcessible via Command Palette (`Ctrl+Shift+P`):
 
-- **Cline Captain: Initialize Project**
-- **Cline Captain: Analyze Codebase**
-- **Cline Captain: Create Feature Specification**
-- **Cline Captain: Show Project Status**
+- **Dev Captain: Initialize Project**
+- **Dev Captain: Analyze Codebase**
+- **Dev Captain: Create Feature Specification**
+- **Dev Captain: Show Project Status**
 
 ## Cline Integration
 
-Cline Captain integrates seamlessly with Cline through Model Context Protocol (MCP):
+Dev Captain integrates seamlessly with Cline through Model Context Protocol (MCP):
 
 ### Available MCP Tools
 
-1. **cline_captain_execute** - Execute any Cline Captain command
-2. **cline_captain_status** - Get project status
-3. **cline_captain_specs** - Manage specifications
-4. **cline_captain_analyze** - Run codebase analysis
-5. **cline_captain_help** - Get help information
+1. **dev_captain_execute** - Execute any Dev Captain command
+2. **dev_captain_status** - Get project status
+3. **dev_captain_specs** - Manage specifications
+4. **dev_captain_analyze** - Run codebase analysis
+5. **dev_captain_help** - Get help information
 
 ### Using with Cline
 
 In Cline, you can use natural language commands like:
 
-- "Initialize Cline Captain for this project"
+- "Initialize Dev Captain for this project"
 - "Analyze the codebase structure"
 - "Create a specification for user authentication"
 - "Show me the project status"
@@ -274,7 +274,7 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 1. **Command not found**
 
    ```bash
-   # Ensure Cline Captain is installed
+   # Ensure Dev Captain is installed
    npm list -g @djsethi09/dev-captain
    ```
 
@@ -282,7 +282,7 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 
    ```bash
    # Check directory permissions
-   ls -la .cline-captain/
+   ls -la .dev-captain/
    ```
 
 3. **VS Code integration not working**
@@ -295,15 +295,15 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 - Use `dc help` for command overview
 - Use `dc help <command>` for specific command help
 - Use `dc interactive` for guided assistance
-- Check the generated documentation in `.cline-captain/docs/`
+- Check the generated documentation in `.dev-captain/docs/`
 
 ## Next Steps
 
 1. **Explore Examples**: Check out the examples in `/docs/examples/`
-2. **Customize Workflows**: Add custom workflows in `.cline-captain/workflows/`
+2. **Customize Workflows**: Add custom workflows in `.dev-captain/workflows/`
 3. **Integrate with Team**: Share configurations and best practices
 4. **Advanced Features**: Explore deep analysis, security scanning, and performance insights
 
 ---
 
-Happy coding with Cline Captain! 🚀
+Happy coding with Dev Captain! 🚀

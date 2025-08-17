@@ -2,13 +2,13 @@ const { Logger } = require('../core/logger');
 
 /**
  * Initialize Workflow
- * Sets up Cline Captain workspace structure and configuration
+ * Sets up Dev Captain workspace structure and configuration
  */
 class InitializeWorkflow {
 	constructor(workspaceManager) {
 		this.name = 'initialize';
 		this.description =
-			'Initialize Cline Captain workspace with documentation structure';
+			'Initialize Dev Captain workspace with documentation structure';
 		this.category = 'setup';
 		this.workspaceManager = workspaceManager;
 		this.logger = new Logger('InitializeWorkflow');
@@ -324,7 +324,7 @@ ${analysis.mainFiles.map((file) => `- ${file}`).join('\\n')}
 
 ---
 Generated: ${new Date().toISOString()}
-Cline Captain v${this.workspaceManager.config.version}
+Dev Captain v${this.workspaceManager.config.version}
 `;
 
 		const overviewPath = path.join(

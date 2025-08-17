@@ -67,7 +67,7 @@ test_result "'dc status' works"
 
 echo -e "${YELLOW}Cleanup${NC}"
 rm -rf $TEST_DIR
-cd /Users/dj/Documents/Programming/Learning/AI/cline-captain
+cd /Users/dj/Documents/Programming/Learning/AI/dev-captain
 
 echo ""
 echo "=================================="
