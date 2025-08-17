@@ -40,9 +40,9 @@ class AnalyzeWorkflow {
 		];
 
 		this.examples = [
-			'cc.analyze',
-			'cc.analyze --depth=deep',
-			'cc.analyze --focus=architecture,dependencies',
+			'dc.analyze',
+			'dc.analyze --depth=deep',
+			'dc.analyze --focus=architecture,dependencies',
 		];
 	}
 

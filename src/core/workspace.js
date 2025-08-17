@@ -142,24 +142,24 @@ Project ID: ${this.config.project.id}
 ## Available Commands
 
 ### Project Setup & Analysis
-- \`cc.initialize\` - Initialize project documentation
-- \`cc.analyze\` - Analyze codebase structure and patterns
-- \`cc.setup-docs\` - Set up documentation structure
+- \`dc.initialize\` - Initialize project documentation
+- \`dc.analyze\` - Analyze codebase structure and patterns
+- \`dc.setup-docs\` - Set up documentation structure
 
 ### Requirements & Planning
-- \`cc.create-spec "feature-name"\` - Create detailed feature specification
-- \`cc.create-adr "decision-title"\` - Create Architecture Decision Record
-- \`cc.research "topic"\` - Conduct systematic technical research
+- \`dc.create-spec "feature-name"\` - Create detailed feature specification
+- \`dc.create-adr "decision-title"\` - Create Architecture Decision Record
+- \`dc.research "topic"\` - Conduct systematic technical research
 
 ### Implementation
-- \`cc.implement "spec-id"\` - Execute TDD implementation workflow
-- \`cc.focus "task"\` - Start focused development session
-- \`cc.review\` - Prepare code for review
+- \`dc.implement "spec-id"\` - Execute TDD implementation workflow
+- \`dc.focus "task"\` - Start focused development session
+- \`dc.review\` - Prepare code for review
 
 ### Management
-- \`cc.status\` - Show comprehensive project status
-- \`cc.sync-issues\` - Synchronize with external project management
-- \`cc.update-roadmap\` - Update project roadmap
+- \`dc.status\` - Show comprehensive project status
+- \`dc.sync-issues\` - Synchronize with external project management
+- \`dc.update-roadmap\` - Update project roadmap
 
 ## Directory Structure
 
@@ -177,10 +177,10 @@ Project ID: ${this.config.project.id}
 
 ## Getting Started
 
-1. Run \`cc.analyze\` to understand your codebase
-2. Use \`cc.create-spec\` to plan new features
-3. Execute \`cc.implement\` for TDD development
-4. Check \`cc.status\` for project overview
+1. Run \`dc.analyze\` to understand your codebase
+2. Use \`dc.create-spec\` to plan new features
+3. Execute \`dc.implement\` for TDD development
+4. Check \`dc.status\` for project overview
 
 ## Configuration
 

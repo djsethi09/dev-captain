@@ -28,7 +28,7 @@ class InitializeWorkflow {
 			},
 		];
 
-		this.examples = ['cc.initialize', 'cc.initialize --force'];
+		this.examples = ['dc.initialize', 'dc.initialize --force'];
 	}
 
 	/**
@@ -106,9 +106,9 @@ class InitializeWorkflow {
 				captainDir: `${workspaceRoot}/.dev-captain`,
 				projectAnalysis,
 				nextSteps: [
-					'Run `cc.analyze` to get detailed codebase insights',
-					'Use `cc.create-spec` to plan new features',
-					'Check `cc.status` for project overview',
+					'Run `dc.analyze` to get detailed codebase insights',
+					'Use `dc.create-spec` to plan new features',
+					'Check `dc.status` for project overview',
 				],
 			};
 		} catch (error) {
@@ -307,15 +307,15 @@ ${analysis.mainFiles.map((file) => `- ${file}`).join('\\n')}
 ## Recommended Next Steps
 
 ### Immediate Actions
-1. **Analyze Codebase**: Run \`cc.analyze\` for detailed insights
-2. **Plan Features**: Use \`cc.create-spec\` for new development
-3. **Check Status**: Run \`cc.status\` for project overview
+1. **Analyze Codebase**: Run \`dc.analyze\` for detailed insights
+2. **Plan Features**: Use \`dc.create-spec\` for new development
+3. **Check Status**: Run \`dc.status\` for project overview
 
 ### Development Workflow
-1. **Research**: \`cc.research "topic"\` for technical exploration
-2. **Plan**: \`cc.create-spec "feature-name"\` for detailed planning
-3. **Implement**: \`cc.implement "spec-id"\` for TDD development
-4. **Review**: \`cc.review\` before merging
+1. **Research**: \`dc.research "topic"\` for technical exploration
+2. **Plan**: \`dc.create-spec "feature-name"\` for detailed planning
+3. **Implement**: \`dc.implement "spec-id"\` for TDD development
+4. **Review**: \`dc.review\` before merging
 
 ### Documentation
 - All specifications will be stored in \`specs/\`

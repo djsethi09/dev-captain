@@ -55,10 +55,10 @@ All major components have been successfully implemented and tested:
 
 ### 📋 Systematic Workflows
 
-- **Project Setup**: `cc initialize` - Analyze and set up project documentation
-- **Codebase Analysis**: `cc analyze` - Comprehensive structure and pattern analysis
-- **Specification Creation**: `cc create-spec` - Detailed feature specifications with AI assistance
-- **Progress Tracking**: `cc status` - Real-time project status and recommendations
+- **Project Setup**: `dc initialize` - Analyze and set up project documentation
+- **Codebase Analysis**: `dc analyze` - Comprehensive structure and pattern analysis
+- **Specification Creation**: `dc create-spec` - Detailed feature specifications with AI assistance
+- **Progress Tracking**: `dc status` - Real-time project status and recommendations
 
 ### 🤖 AI-First Design
 
@@ -151,23 +151,23 @@ All core commands tested and working:
 
 ```bash
 # ✅ Initialization
-cc initialize
+dc initialize
 # Output: Workspace initialized at .dev-captain/
 
 # ✅ Analysis
-cc analyze --depth=quick
+dc analyze --depth=quick
 # Output: Analysis completed in 39ms, 1 recommendations generated
 
 # ✅ Specification Creation
-cc create-spec "user-authentication" -d "JWT-based authentication"
+dc create-spec "user-authentication" -d "JWT-based authentication"
 # Output: Specification created with ID and next steps
 
 # ✅ Status Tracking
-cc status --format=summary
+dc status --format=summary
 # Output: PROJECT: dev-captain (nodejs), SPECS: 1 total, PROGRESS: 5% overall
 
 # ✅ Help System
-cc --help
+dc --help
 # Output: Complete command list with descriptions
 ```
 
