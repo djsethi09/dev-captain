@@ -30,7 +30,7 @@ This will:
 - ✅ Create `.dev-captain/` directory structure
 - ✅ Analyze your project type and frameworks
 - ✅ Generate initial documentation
-- ✅ Set up MCP configuration for Cline integration
+- ✅ Set up MCP configuration for AI assistant integration
 
 ### 3. Analyze Your Codebase
 
@@ -201,7 +201,7 @@ workflows:
   enabled: ['initialize', 'analyze', 'create-spec', 'status']
   default: 'analyze'
 integrations:
-  cline:
+  ai:
     enabled: true
     mcpEnabled: true
   vscode:
@@ -218,9 +218,9 @@ Dev Captain provides VS Code commands adcessible via Command Palette (`Ctrl+Shif
 - **Dev Captain: Create Feature Specification**
 - **Dev Captain: Show Project Status**
 
-## Cline Integration
+## AI Assistant Integration
 
-Dev Captain integrates seamlessly with Cline through Model Context Protocol (MCP):
+Dev Captain integrates seamlessly with AI assistants through Model Context Protocol (MCP):
 
 ### Available MCP Tools
 
@@ -230,9 +230,9 @@ Dev Captain integrates seamlessly with Cline through Model Context Protocol (MCP
 4. **dev_captain_analyze** - Run codebase analysis
 5. **dev_captain_help** - Get help information
 
-### Using with Cline
+### Using with AI Assistants
 
-In Cline, you can use natural language commands like:
+With compatible AI assistants, you can use natural language commands like:
 
 - "Initialize Dev Captain for this project"
 - "Analyze the codebase structure"

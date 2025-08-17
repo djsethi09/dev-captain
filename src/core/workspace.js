@@ -95,7 +95,7 @@ class WorkspaceManager {
 				default: 'analyze',
 			},
 			integrations: {
-				cline: {
+				ai: {
 					enabled: true,
 					mcpEnabled: true,
 					autoRegisterTools: true,
