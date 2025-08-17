@@ -149,7 +149,7 @@ Dev Captain can be configured through VS Code settings:
 
 ## 🚀 Key Advantages
 
-### vs. Manual Cline Usage
+### vs. Manual AI Assistant Usage
 
 - ✅ **Systematic workflows** vs. ad-hoc AI requests
 - ✅ **Organized documentation** vs. scattered AI outputs
@@ -196,7 +196,7 @@ steps:
 
 ## 🔮 Roadmap
 
-- **Enhanced AI Integration** - Deeper Cline MCP capabilities
+- **Enhanced AI Integration** - Deep MCP integration capabilities
 - **Team Collaboration** - Multi-developer coordination
 - **External Integrations** - Jira, Linear, GitHub Issues
 - **Custom Templates** - Organization-specific workflows

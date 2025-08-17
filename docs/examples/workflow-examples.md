@@ -371,9 +371,9 @@ Adcess through Command Palette (`Ctrl+Shift+P`):
 - Type "Dev Captain" to see available commands
 - Use for quick adcess without terminal
 
-### Cline AI Assistant
+### AI Assistant Integration
 
-Use natural language with Cline:
+Use natural language with your AI assistant:
 
 - "Analyze this project with Dev Captain"
 - "Create a specification for user authentication"

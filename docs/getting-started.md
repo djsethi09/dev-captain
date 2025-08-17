@@ -1,6 +1,6 @@
 # Getting Started with Dev Captain
 
-Welcome to Dev Captain! This guide will help you get up and running with the AI development workflow system designed specifically for Cline + VS Code.
+Welcome to Dev Captain! This guide will help you get up and running with the AI development workflow system designed for modern development environments.
 
 ## Quick Start
 
