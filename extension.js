@@ -3,17 +3,17 @@ const path = require('path');
 const fs = require('fs-extra');
 const { Commander } = require('./src/core/commander');
 const { WorkspaceManager } = require('./src/core/workspace');
-const { ClineIntegration } = require('./src/integrations/cline');
+const { AIIntegration } = require('./src/integrations/ai');
 const { Logger } = require('./src/core/logger');
 
 /**
- * VS Code Extension Entry Point for Cline Captain
+ * VS Code Extension Entry Point for Dev Captain
  * Handles activation, command registration, and workspace management
  */
 
 let commander;
 let workspaceManager;
-let clineIntegration;
+let aiIntegration;
 let logger;
 
 /**
@@ -21,27 +21,27 @@ let logger;
  * Called when the extension is activated
  */
 async function activate(context) {
-	logger = new Logger('ClineCaptain');
-	logger.info('Activating Cline Captain extension...');
+	logger = new Logger('DevCaptain');
+	logger.info('Activating Dev Captain extension...');
 
 	try {
 		// Initialize core components
 		workspaceManager = new WorkspaceManager();
 		commander = new Commander(workspaceManager);
-		clineIntegration = new ClineIntegration(commander);
+		aiIntegration = new AIIntegration(commander);
 
 		// Check if workspace is available
 		const workspaceFolders = vscode.workspace.workspaceFolders;
 		if (!workspaceFolders) {
 			logger.warn('No workspace folder found');
 			vscode.window.showWarningMessage(
-				'Cline Captain requires an open workspace folder to function properly.'
+				'Dev Captain requires an open workspace folder to function properly.'
 			);
 			return;
 		}
 
 		// Initialize workspace if configured
-		const config = vscode.workspace.getConfiguration('cline-captain');
+		const config = vscode.workspace.getConfiguration('dev-captain');
 		if (config.get('autoInitialize', true)) {
 			await initializeWorkspaceIfNeeded();
 		}
@@ -52,17 +52,17 @@ async function activate(context) {
 		// Set up workspace watchers
 		setupWorkspaceWatchers(context);
 
-		// Initialize Cline integration
-		await clineIntegration.initialize();
+		// Initialize AI assistant integration
+		await aiIntegration.initialize();
 
-		logger.info('Cline Captain extension activated successfully');
+		logger.info('Dev Captain extension activated successfully');
 		vscode.window.showInformationMessage(
-			'Cline Captain is ready! Use Ctrl+Shift+P and search for "Cline Captain" commands.'
+			'Dev Captain is ready! Use Ctrl+Shift+P and search for "Dev Captain" commands.'
 		);
 	} catch (error) {
-		logger.error('Failed to activate Cline Captain:', error);
+		logger.error('Failed to activate Dev Captain:', error);
 		vscode.window.showErrorMessage(
-			`Failed to activate Cline Captain: ${error.message}`
+			`Failed to activate Dev Captain: ${error.message}`
 		);
 	}
 }
@@ -145,13 +145,13 @@ function registerCommands(context) {
  * Set up workspace file watchers
  */
 function setupWorkspaceWatchers(context) {
-	// Watch for changes to Cline Captain configuration files
+	// Watch for changes to Dev Captain configuration files
 	const watcher = vscode.workspace.createFileSystemWatcher(
-		'**/.cline-captain/**/*'
+		'**/.dev-captain/**/*'
 	);
 
 	watcher.onDidChange(async (uri) => {
-		logger.debug(`Cline Captain file changed: ${uri.fsPath}`);
+		logger.debug(`Dev Captain file changed: ${uri.fsPath}`);
 		// Handle configuration changes
 		await workspaceManager.handleConfigChange(uri.fsPath);
 	});
@@ -164,10 +164,10 @@ function setupWorkspaceWatchers(context) {
  */
 async function initializeWorkspaceIfNeeded() {
 	const workspaceRoot = vscode.workspace.workspaceFolders[0].uri.fsPath;
-	const captainDir = path.join(workspaceRoot, '.cline-captain');
+	const captainDir = path.join(workspaceRoot, '.dev-captain');
 
 	if (!(await fs.pathExists(captainDir))) {
-		logger.info('Auto-initializing Cline Captain workspace...');
+		logger.info('Auto-initializing Dev Captain workspace...');
 		await workspaceManager.initialize(workspaceRoot);
 	}
 }
@@ -181,7 +181,7 @@ async function handleInitialize() {
 		const result = await vscode.window.withProgress(
 			{
 				location: vscode.ProgressLocation.Notification,
-				title: 'Initializing Cline Captain',
+				title: 'Initializing Dev Captain',
 				cancellable: false,
 			},
 			async (progress) => {
@@ -195,10 +195,10 @@ async function handleInitialize() {
 
 		if (result.success) {
 			vscode.window.showInformationMessage(
-				'Cline Captain initialized successfully!'
+				'Dev Captain initialized successfully!'
 			);
 			// Open the main documentation file
-			const docPath = path.join(workspaceRoot, '.cline-captain', 'cc.md');
+			const docPath = path.join(workspaceRoot, '.dev-captain', 'dc.md');
 			if (await fs.pathExists(docPath)) {
 				const doc = await vscode.workspace.openTextDocument(docPath);
 				await vscode.window.showTextDocument(doc);
@@ -349,13 +349,13 @@ async function showNotImplemented(commandName) {
  * Extension deactivation function
  */
 function deactivate() {
-	logger.info('Deactivating Cline Captain extension...');
+	logger.info('Deactivating Dev Captain extension...');
 
-	if (clineIntegration) {
-		clineIntegration.cleanup();
+	if (aiIntegration) {
+		aiIntegration.cleanup();
 	}
 
-	logger.info('Cline Captain extension deactivated');
+	logger.info('Dev Captain extension deactivated');
 }
 
 module.exports = {

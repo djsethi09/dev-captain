@@ -3,23 +3,23 @@ const fs = require('fs-extra');
 const path = require('path');
 
 /**
- * Cline Integration Layer
- * Handles Model Context Protocol (MCP) integration and Cline-specific functionality
+ * AI Assistant Integration Layer
+ * Handles Model Context Protocol (MCP) integration and AI assistant functionality
  */
-class ClineIntegration {
+class AIIntegration {
 	constructor(commander) {
 		this.commander = commander;
-		this.logger = new Logger('ClineIntegration');
+		this.logger = new Logger('AIIntegration');
 		this.mcpTools = new Map();
 		this.isInitialized = false;
 		this.mcpServer = null;
 	}
 
 	/**
-	 * Initialize Cline integration
+	 * Initialize AI assistant integration
 	 */
 	async initialize() {
-		this.logger.info('Initializing Cline integration...');
+		this.logger.info('Initializing AI assistant integration...');
 
 		try {
 			// Register MCP tools
@@ -28,13 +28,13 @@ class ClineIntegration {
 			// Set up MCP server if needed
 			await this.setupMCPServer();
 
-			// Configure Cline-specific settings
-			await this.configureClineSettings();
+			// Configure AI assistant-specific settings
+			await this.configureAISettings();
 
 			this.isInitialized = true;
-			this.logger.info('Cline integration initialized successfully');
+			this.logger.info('AI assistant integration initialized successfully');
 		} catch (error) {
-			this.logger.error('Failed to initialize Cline integration:', error);
+			this.logger.error('Failed to initialize AI assistant integration:', error);
 			throw error;
 		}
 	}
@@ -46,8 +46,8 @@ class ClineIntegration {
 		this.logger.debug('Registering MCP tools...');
 
 		// Core workflow execution tool
-		this.registerTool('cline_captain_execute', {
-			description: 'Execute Cline Captain workflows and commands',
+		this.registerTool('dev_captain_execute', {
+			description: 'Execute Dev Captain workflows and commands',
 			parameters: {
 				type: 'object',
 				properties: {
@@ -87,7 +87,7 @@ class ClineIntegration {
 		});
 
 		// Project status tool
-		this.registerTool('cline_captain_status', {
+		this.registerTool('dev_captain_status', {
 			description: 'Get comprehensive project status and progress information',
 			parameters: {
 				type: 'object',
@@ -118,7 +118,7 @@ class ClineIntegration {
 		});
 
 		// Specification management tool
-		this.registerTool('cline_captain_specs', {
+		this.registerTool('dev_captain_specs', {
 			description:
 				'Manage feature specifications - list, create, or get details',
 			parameters: {
@@ -148,7 +148,7 @@ class ClineIntegration {
 		});
 
 		// Project analysis tool
-		this.registerTool('cline_captain_analyze', {
+		this.registerTool('dev_captain_analyze', {
 			description: 'Analyze codebase structure, dependencies, and patterns',
 			parameters: {
 				type: 'object',
@@ -179,9 +179,9 @@ class ClineIntegration {
 		});
 
 		// Workflow help tool
-		this.registerTool('cline_captain_help', {
+		this.registerTool('dev_captain_help', {
 			description:
-				'Get help information about Cline Captain commands and workflows',
+				'Get help information about Dev Captain commands and workflows',
 			parameters: {
 				type: 'object',
 				properties: {
@@ -208,7 +208,7 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Set up MCP server for Cline communication
+	 * Set up MCP server for AI assistant communication
 	 */
 	async setupMCPServer() {
 		// This would set up a local MCP server if needed
@@ -217,7 +217,7 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Create MCP configuration files for Cline
+	 * Create MCP configuration files for AI assistants
 	 */
 	async createMCPConfiguration() {
 		const mcpConfig = {
@@ -228,9 +228,9 @@ class ClineIntegration {
 			})),
 			servers: [
 				{
-					name: 'cline-captain',
-					description: 'Cline Captain workflow system',
-					endpoint: 'local://cline-captain',
+					name: 'dev-captain',
+					description: 'Dev Captain workflow system',
+					endpoint: 'local://dev-captain',
 					tools: Array.from(this.mcpTools.keys()),
 				},
 			],
@@ -238,7 +238,7 @@ class ClineIntegration {
 			protocol: 'mcp',
 		};
 
-		// Save MCP configuration (this would be read by Cline)
+		// Save MCP configuration (this would be read by AI assistants)
 		const mcpPath = path.join(
 			process.cwd(),
 			'.dev-captain',
@@ -252,15 +252,15 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Configure Cline-specific settings
+	 * Configure AI assistant-specific settings
 	 */
-	async configureClineSettings() {
-		// Create Cline configuration that integrates with Cline Captain
-		const clineConfig = {
-			name: 'Cline Captain Integration',
-			description: 'AI Development Workflow System',
+	async configureAISettings() {
+		// Create AI assistant configuration that integrates with Dev Captain
+		const aiConfig = {
+			name: 'Dev Captain Integration',
+			description: 'Development Workflow System',
 			commands: {
-				prefix: 'cc.',
+				prefix: 'dc.',
 				aliases: {
 					init: 'initialize',
 					spec: 'create-spec',
@@ -285,14 +285,14 @@ class ClineIntegration {
 			},
 		};
 
-		const clineConfigPath = path.join(
+		const aiConfigPath = path.join(
 			process.cwd(),
 			'.dev-captain',
-			'cline-config.json'
+			'ai-config.json'
 		);
-		await fs.writeJson(clineConfigPath, clineConfig, { spaces: 2 });
+		await fs.writeJson(aiConfigPath, aiConfig, { spaces: 2 });
 
-		this.logger.debug('Created Cline configuration');
+		this.logger.debug('Created AI assistant configuration');
 	}
 
 	// MCP Tool Handlers
@@ -507,7 +507,7 @@ class ClineIntegration {
 						name: cmd.name,
 						description: cmd.description,
 						category: cmd.category,
-						usage: `cc.${cmd.name}`,
+						usage: `dc.${cmd.name}`,
 					})),
 					overview: this.getOverviewHelp(),
 				};
@@ -528,12 +528,12 @@ class ClineIntegration {
 	getOverviewHelp() {
 		return {
 			description:
-				'Cline Captain is an AI development workflow system for Cline + VS Code',
+				'Dev Captain is a development workflow system compatible with AI assistants',
 			quickStart: [
-				'1. Run `cc.initialize` to set up your project',
-				'2. Use `cc.analyze` to understand your codebase',
-				'3. Create specifications with `cc.create-spec "feature-name"`',
-				'4. Implement with `cc.implement "spec-id"`',
+				'1. Run `dc.initialize` to set up your project',
+				'2. Use `dc.analyze` to understand your codebase',
+				'3. Create specifications with `dc.create-spec "feature-name"`',
+				'4. Implement with `dc.implement "spec-id"`',
 			],
 			categories: {
 				setup: ['initialize', 'analyze'],
@@ -545,29 +545,29 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Execute a workflow through Cline's context
+	 * Execute a workflow through AI assistant context
 	 * @param {string} workflowName - Name of workflow to execute
-	 * @param {object} context - Cline context information
+	 * @param {object} context - AI assistant context information
 	 * @param {object} params - Workflow parameters
 	 * @returns {object} Execution result
 	 */
 	async executeWorkflowWithContext(workflowName, context, params) {
-		this.logger.info(`Executing workflow with Cline context: ${workflowName}`);
+		this.logger.info(`Executing workflow with AI context: ${workflowName}`);
 
 		try {
-			// Enhance parameters with Cline context
+			// Enhance parameters with AI assistant context
 			const enhancedParams = {
 				...params,
-				clineContext: context,
+				aiContext: context,
 				workspaceRoot: context.workspaceRoot || process.cwd(),
 			};
 
 			// Execute through commander
 			const result = await this.commander.execute(workflowName, enhancedParams);
 
-			// Post-process for Cline integration
+			// Post-process for AI assistant integration
 			if (result.success && result.data) {
-				await this.postProcessForCline(workflowName, result.data, context);
+				await this.postProcessForAI(workflowName, result.data, context);
 			}
 
 			return result;
@@ -581,18 +581,18 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Post-process workflow results for Cline integration
+	 * Post-process workflow results for AI assistant integration
 	 * @param {string} workflowName - Name of executed workflow
 	 * @param {object} data - Workflow result data
-	 * @param {object} context - Cline context
+	 * @param {object} context - AI assistant context
 	 */
-	async postProcessForCline(workflowName, data, context) {
+	async postProcessForAI(workflowName, data, context) {
 		switch (workflowName) {
 			case 'initialize':
-				// Suggest next actions to Cline
+				// Suggest next actions to AI assistant
 				await this.suggestNextActions([
-					'Run analysis: cc.analyze',
-					'Create first specification: cc.create-spec "feature-name"',
+					'Run analysis: dc.analyze',
+					'Create first specification: dc.create-spec "feature-name"',
 				]);
 				break;
 
@@ -606,23 +606,23 @@ class ClineIntegration {
 			case 'create-spec':
 				// Suggest implementation
 				await this.suggestNextActions([
-					`Start implementation: cc.implement "${data.specId}"`,
+					`Start implementation: dc.implement "${data.specId}"`,
 				]);
 				break;
 		}
 	}
 
 	/**
-	 * Suggest next actions to Cline
+	 * Suggest next actions to AI assistant
 	 * @param {array} actions - Array of suggested actions
 	 */
 	async suggestNextActions(actions) {
 		this.logger.info('Suggested next actions:', actions);
-		// In a real implementation, this would send suggestions to Cline's UI
+		// In a real implementation, this would send suggestions to the AI assistant's UI
 	}
 
 	/**
-	 * Highlight recommendations to Cline
+	 * Highlight recommendations to AI assistant
 	 * @param {array} recommendations - Array of recommendations
 	 */
 	async highlightRecommendations(recommendations) {
@@ -636,13 +636,13 @@ class ClineIntegration {
 	}
 
 	/**
-	 * Check if Cline integration is available
-	 * @returns {boolean} True if Cline is available
+	 * Check if AI assistant integration is available
+	 * @returns {boolean} True if AI assistant is available
 	 */
-	isClineAvailable() {
-		// Check for Cline environment indicators
+	isAIAvailable() {
+		// Check for AI assistant environment indicators
 		return (
-			process.env.CLINE_AVAILABLE === 'true' ||
+			process.env.AI_ASSISTANT_AVAILABLE === 'true' ||
 			process.env.MCP_SERVER === 'true' ||
 			this.isInitialized
 		);
@@ -664,7 +664,7 @@ class ClineIntegration {
 	 * Cleanup integration resources
 	 */
 	cleanup() {
-		this.logger.info('Cleaning up Cline integration...');
+		this.logger.info('Cleaning up AI assistant integration...');
 
 		if (this.mcpServer) {
 			// Clean up MCP server if running
@@ -674,8 +674,8 @@ class ClineIntegration {
 		this.mcpTools.clear();
 		this.isInitialized = false;
 
-		this.logger.info('Cline integration cleanup completed');
+		this.logger.info('AI assistant integration cleanup completed');
 	}
 }
 
-module.exports = { ClineIntegration };
+module.exports = { AIIntegration };
