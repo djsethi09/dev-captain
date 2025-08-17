@@ -12,7 +12,7 @@ beforeEach(async () => {
 	await fs.ensureDir(global.TEST_WORKSPACE_ROOT);
 
 	// Set environment variables for testing
-	process.env.CLINE_CAPTAIN_LOG_LEVEL = 'error'; // Suppress logs during tests
+	process.env.DEV_CAPTAIN_LOG_LEVEL = 'error'; // Suppress logs during tests
 	process.env.NODE_ENV = 'test';
 });
 
