@@ -1,0 +1,153 @@
+{
+	"name": "@djsethi09/dev-captain",
+	"version": "1.0.0",
+	"description": "Development Workflow System - Intelligent project lifecycle management with systematic workflows for any development environment",
+	"main": "extension.js",
+	"bin": {
+		"dc": "./bin/cli.js",
+		"dev-captain": "./bin/cli.js"
+	},
+	"scripts": {
+		"start": "node extension.js",
+		"test": "vitest",
+		"test:watch": "vitest --watch",
+		"build": "node scripts/build.js",
+		"lint": "eslint src/ --ext .js",
+		"format": "prettier --write .",
+		"prepare": "npm run build",
+		"install:global": "npm install -g .",
+		"vscode:package": "vsce package",
+		"vscode:publish": "vsce publish"
+	},
+	"keywords": [
+		"development",
+		"workflow",
+		"productivity",
+		"project-management",
+		"documentation",
+		"automation",
+		"ai-assistant",
+		"vscode",
+		"cli",
+		"tdd",
+		"requirements",
+		"planning",
+		"developer-tools"
+	],
+	"author": "djsethi09 <contact@djsethi09.com>",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/djsethi09/dev-captain.git"
+	},
+	"bugs": {
+		"url": "https://github.com/djsethi09/dev-captain/issues"
+	},
+	"homepage": "https://github.com/djsethi09/dev-captain#readme",
+	"engines": {
+		"node": ">=16.0.0",
+		"vscode": "^1.80.0"
+	},
+	"categories": [
+		"Other",
+		"Machine Learning",
+		"Programming Languages"
+	],
+	"activationEvents": [
+		"onCommand:dev-captain.initialize",
+		"onCommand:dev-captain.analyze",
+		"onCommand:dev-captain.create-spec",
+		"onCommand:dev-captain.implement",
+		"onCommand:dev-captain.status"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "dev-captain.initialize",
+				"title": "Initialize Project",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.analyze",
+				"title": "Analyze Codebase",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.create-spec",
+				"title": "Create Feature Specification",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.create-adr",
+				"title": "Create Architecture Decision Record",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.implement",
+				"title": "Execute Implementation Workflow",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.research",
+				"title": "Research Technical Topic",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.status",
+				"title": "Show Project Status",
+				"category": "Dev Captain"
+			},
+			{
+				"command": "dev-captain.focus",
+				"title": "Start Focused Development Session",
+				"category": "Dev Captain"
+			}
+		],
+		"configuration": {
+			"title": "Dev Captain",
+			"properties": {
+				"dev-captain.autoInitialize": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically initialize Dev Captain in new workspaces"
+				},
+				"dev-captain.workflowDirectory": {
+					"type": "string",
+					"default": ".dev-captain",
+					"description": "Directory for Dev Captain files and documentation"
+				},
+				"dev-captain.enableAI": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable AI assistant integration"
+				},
+				"dev-captain.defaultWorkflows": {
+					"type": "array",
+					"default": [
+						"tdd",
+						"documentation",
+						"review"
+					],
+					"description": "Default workflows to enable"
+				}
+			}
+		}
+	},
+	"dependencies": {
+		"fs-extra": "^11.2.0",
+		"chalk": "^4.1.2",
+		"inquirer": "^8.2.5",
+		"commander": "^11.1.0",
+		"yaml": "^2.3.4",
+		"glob": "^10.3.10",
+		"moment": "^2.29.4",
+		"uuid": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.80.0",
+		"@vscode/vsce": "^2.22.0",
+		"eslint": "^8.57.0",
+		"prettier": "^3.1.0",
+		"vitest": "^1.0.4"
+	}
+}
