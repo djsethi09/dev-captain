@@ -1,0 +1,734 @@
+const { Logger } = require('../core/logger');
+const { v4: uuidv4 } = require('uuid');
+
+/**
+ * Create Specification Workflow
+ * Creates detailed feature specifications with AI assistance
+ */
+class CreateSpecWorkflow {
+	constructor(workspaceManager) {
+		this.name = 'create-spec';
+		this.description =
+			'Create detailed feature specification with requirements, acceptance criteria, and implementation plan';
+		this.category = 'planning';
+		this.workspaceManager = workspaceManager;
+		this.logger = new Logger('CreateSpecWorkflow');
+
+		this.parameters = [
+			{
+				name: 'name',
+				type: 'string',
+				required: true,
+				description: 'Feature name (kebab-case recommended)',
+			},
+			{
+				name: 'description',
+				type: 'string',
+				required: false,
+				description: 'Brief feature description',
+			},
+			{
+				name: 'workspaceRoot',
+				type: 'string',
+				required: true,
+				description: 'Root directory of the workspace',
+			},
+			{
+				name: 'template',
+				type: 'string',
+				required: false,
+				description: 'Template to use (default, minimal, detailed)',
+				default: 'default',
+			},
+		];
+
+		this.examples = [
+			'cc.create-spec "user-authentication"',
+			'cc.create-spec "user-authentication" "JWT-based authentication system"',
+			'cc.create-spec "dashboard" --template=detailed',
+		];
+	}
+
+	/**
+	 * Execute the create specification workflow
+	 * @param {object} params - Workflow parameters
+	 * @returns {object} Specification creation result
+	 */
+	async execute(params) {
+		const {
+			name,
+			description = '',
+			workspaceRoot,
+			template = 'default',
+		} = params;
+
+		this.logger.workflow('create-spec', 'start', 'start', { name, template });
+
+		try {
+			// Load workspace configuration
+			await this.workspaceManager.loadConfig(workspaceRoot);
+
+			// Generate specification ID
+			const specId = this.generateSpecId(name);
+
+			// Create specification content
+			const specContent = await this.createSpecificationContent(
+				name,
+				description,
+				specId,
+				template
+			);
+
+			// Save specification file
+			const specFile = await this.saveSpecification(name, specContent, specId);
+
+			// Update project tracking
+			await this.updateProjectTracking(specFile);
+
+			this.logger.workflow('create-spec', 'complete', 'complete', {
+				specId,
+				file: specFile.fileName,
+			});
+
+			return {
+				status: 'created',
+				specId,
+				name,
+				filePath: specFile.filePath,
+				fileName: specFile.fileName,
+				nextSteps: [
+					`Review and refine the specification at ${specFile.fileName}`,
+					`Use \`cc.implement "${specId}"\` to start TDD implementation`,
+					`Create ADR with \`cc.create-adr\` for architectural decisions`,
+				],
+			};
+		} catch (error) {
+			this.logger.workflow('create-spec', 'error', 'error', error);
+			throw error;
+		}
+	}
+
+	/**
+	 * Generate unique specification ID
+	 * @param {string} name - Feature name
+	 * @returns {string} Unique specification ID
+	 */
+	generateSpecId(name) {
+		const timestamp = Date.now().toString(36);
+		const random = Math.random().toString(36).substr(2, 5);
+		const cleanName = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+		return `${cleanName}-${timestamp}-${random}`;
+	}
+
+	/**
+	 * Create specification content based on template
+	 * @param {string} name - Feature name
+	 * @param {string} description - Feature description
+	 * @param {string} specId - Specification ID
+	 * @param {string} template - Template type
+	 * @returns {string} Specification content
+	 */
+	async createSpecificationContent(name, description, specId, template) {
+		const currentDate = new Date().toISOString();
+		const author = process.env.USER || process.env.USERNAME || 'Developer';
+
+		// Analyze project context for better specification
+		const projectContext = await this.analyzeProjectContext();
+
+		switch (template) {
+			case 'minimal':
+				return this.createMinimalSpec(
+					name,
+					description,
+					specId,
+					currentDate,
+					author
+				);
+			case 'detailed':
+				return this.createDetailedSpec(
+					name,
+					description,
+					specId,
+					currentDate,
+					author,
+					projectContext
+				);
+			default:
+				return this.createDefaultSpec(
+					name,
+					description,
+					specId,
+					currentDate,
+					author,
+					projectContext
+				);
+		}
+	}
+
+	/**
+	 * Create default specification template
+	 */
+	createDefaultSpec(name, description, specId, currentDate, author, context) {
+		return `# Feature Specification: ${name}
+
+## Overview
+${description || 'Feature description to be added...'}
+
+## Context
+${this.generateContextSection(context)}
+
+## User Stories
+
+### Primary User Story
+- **As a** [user type]
+- **I want** [functionality]
+- **So that** [business value/benefit]
+
+### Additional Stories
+- [ ] Story 1: [Description]
+- [ ] Story 2: [Description]
+- [ ] Story 3: [Description]
+
+## Acceptance Criteria
+
+### Must Have
+- [ ] Criterion 1: [Essential functionality]
+- [ ] Criterion 2: [Essential functionality]
+- [ ] Criterion 3: [Essential functionality]
+
+### Should Have
+- [ ] Criterion 4: [Important but not critical]
+- [ ] Criterion 5: [Important but not critical]
+
+### Could Have
+- [ ] Criterion 6: [Nice to have]
+- [ ] Criterion 7: [Nice to have]
+
+## Technical Requirements
+
+### Frontend Requirements
+${this.generateFrontendRequirements(context)}
+
+### Backend Requirements
+${this.generateBackendRequirements(context)}
+
+### Database Requirements
+- [ ] Schema changes needed
+- [ ] Migration scripts required
+- [ ] Data validation rules
+- [ ] Indexing considerations
+
+### API Requirements
+- [ ] New endpoints needed
+- [ ] Authentication/authorization
+- [ ] Rate limiting considerations
+- [ ] Versioning strategy
+
+## Implementation Plan
+
+### Phase 1: Foundation
+1. [ ] Set up basic structure
+2. [ ] Implement core models/schemas
+3. [ ] Create basic API endpoints
+4. [ ] Write unit tests for core functionality
+
+### Phase 2: Core Features
+1. [ ] Implement main feature logic
+2. [ ] Add frontend components
+3. [ ] Integrate frontend with backend
+4. [ ] Add integration tests
+
+### Phase 3: Polish & Testing
+1. [ ] Error handling and validation
+2. [ ] Performance optimization
+3. [ ] E2E testing
+4. [ ] Documentation updates
+
+## Dependencies
+
+### Internal Dependencies
+- [ ] Dependency 1: [Description and impact]
+- [ ] Dependency 2: [Description and impact]
+
+### External Dependencies
+- [ ] New packages/libraries needed
+- [ ] Third-party service integrations
+- [ ] Infrastructure requirements
+
+## Testing Strategy
+
+### Unit Tests
+- [ ] Model/service layer tests
+- [ ] Utility function tests
+- [ ] Component tests (if applicable)
+
+### Integration Tests
+- [ ] API endpoint tests
+- [ ] Database integration tests
+- [ ] Third-party service integration tests
+
+### End-to-End Tests
+- [ ] User workflow tests
+- [ ] Cross-browser compatibility
+- [ ] Mobile responsiveness
+
+## Security Considerations
+
+- [ ] Authentication requirements
+- [ ] Authorization and permissions
+- [ ] Data validation and sanitization
+- [ ] HTTPS/encryption requirements
+- [ ] Rate limiting and abuse prevention
+
+## Performance Considerations
+
+- [ ] Expected load and scalability
+- [ ] Database query optimization
+- [ ] Caching strategy
+- [ ] Asset optimization (if frontend)
+
+## Risks & Mitigation
+
+### High Risk
+- **Risk 1**: [Description]
+  - *Mitigation*: [Strategy]
+  
+- **Risk 2**: [Description]
+  - *Mitigation*: [Strategy]
+
+### Medium Risk
+- **Risk 3**: [Description]
+  - *Mitigation*: [Strategy]
+
+## Success Metrics
+
+### Technical Metrics
+- [ ] Performance benchmarks
+- [ ] Error rate targets
+- [ ] Test coverage goals
+
+### Business Metrics
+- [ ] User adoption targets
+- [ ] Usage frequency goals
+- [ ] Performance improvements
+
+## Documentation Requirements
+
+- [ ] API documentation updates
+- [ ] User guide updates
+- [ ] Developer documentation
+- [ ] Deployment instructions
+
+## Deployment Considerations
+
+- [ ] Environment requirements
+- [ ] Configuration changes needed
+- [ ] Database migrations
+- [ ] Rollback strategy
+
+---
+
+## Metadata
+
+| Field | Value |
+|-------|--------|
+| **Spec ID** | ${specId} |
+| **Created** | ${currentDate} |
+| **Author** | ${author} |
+| **Status** | Draft |
+| **Priority** | To be determined |
+| **Estimated Effort** | To be estimated |
+| **Target Release** | To be planned |
+
+---
+
+## Notes
+
+Add any additional notes, research links, or discussion points here.
+
+## Related Documents
+
+- [ ] Architecture Decision Records (ADRs)
+- [ ] Design mockups/wireframes
+- [ ] Research documents
+- [ ] Related specifications
+
+---
+
+*Generated by Cline Captain v1.0.0*
+*Use \`cc.implement "${specId}"\` to start TDD implementation*
+`;
+	}
+
+	/**
+	 * Create minimal specification template
+	 */
+	createMinimalSpec(name, description, specId, currentDate, author) {
+		return `# Feature: ${name}
+
+## Description
+${description || 'Feature description...'}
+
+## Requirements
+- [ ] Requirement 1
+- [ ] Requirement 2
+- [ ] Requirement 3
+
+## Acceptance Criteria
+- [ ] Criterion 1
+- [ ] Criterion 2
+- [ ] Criterion 3
+
+## Implementation Notes
+- Implementation approach
+- Technical considerations
+- Dependencies
+
+---
+
+**Spec ID**: ${specId}  
+**Created**: ${currentDate}  
+**Status**: Draft
+
+*Use \`cc.implement "${specId}"\` to start implementation*
+`;
+	}
+
+	/**
+	 * Create detailed specification template
+	 */
+	createDetailedSpec(name, description, specId, currentDate, author, context) {
+		return `# Feature Specification: ${name}
+
+## Executive Summary
+${description || 'Executive summary of the feature...'}
+
+## Business Context
+
+### Problem Statement
+[Describe the problem this feature solves]
+
+### Business Value
+[Quantify the expected business impact]
+
+### Target Audience
+[Define who will use this feature]
+
+## Technical Context
+${this.generateContextSection(context)}
+
+## Detailed Requirements
+
+### Functional Requirements
+1. **FR-001**: [Functional requirement 1]
+2. **FR-002**: [Functional requirement 2]
+3. **FR-003**: [Functional requirement 3]
+
+### Non-Functional Requirements
+1. **NFR-001**: Performance - [Specific performance requirements]
+2. **NFR-002**: Security - [Security requirements]
+3. **NFR-003**: Usability - [Usability requirements]
+4. **NFR-004**: Scalability - [Scalability requirements]
+
+## User Experience Design
+
+### User Personas
+- **Primary Persona**: [Description]
+- **Secondary Persona**: [Description]
+
+### User Journeys
+1. **Happy Path**: [Step-by-step user journey]
+2. **Alternative Path**: [Alternative scenarios]
+3. **Error Path**: [Error handling scenarios]
+
+### Wireframes/Mockups
+[Link to design files or embed simple ASCII mockups]
+
+## Technical Architecture
+
+### System Components
+${this.generateDetailedArchitecture(context)}
+
+### Data Model
+[Describe data structures, relationships, and constraints]
+
+### API Design
+[Detailed API specification with endpoints, methods, and payloads]
+
+### Security Architecture
+[Authentication, authorization, and data protection strategies]
+
+## Implementation Strategy
+
+### Development Phases
+[Detailed breakdown of development phases with timelines]
+
+### Technology Stack
+${this.generateTechStackSection(context)}
+
+### Development Environment Setup
+[Prerequisites and setup instructions]
+
+## Quality Assurance
+
+### Testing Pyramid
+- **Unit Tests**: [Coverage and strategy]
+- **Integration Tests**: [Scope and approach]
+- **E2E Tests**: [Critical user flows]
+- **Performance Tests**: [Load and stress testing]
+
+### Quality Gates
+[Define criteria for code review, testing, and deployment]
+
+## Operations & Monitoring
+
+### Deployment Strategy
+[Blue-green, rolling updates, canary deployments]
+
+### Monitoring & Alerting
+[Metrics, logs, and alerts to implement]
+
+### Maintenance Considerations
+[Ongoing maintenance and support requirements]
+
+---
+
+## Project Management
+
+| Aspect | Details |
+|--------|---------|
+| **Spec ID** | ${specId} |
+| **Created** | ${currentDate} |
+| **Author** | ${author} |
+| **Status** | Draft |
+| **Priority** | High/Medium/Low |
+| **Estimated Effort** | [Story points or hours] |
+| **Target Release** | [Version or date] |
+| **Dependencies** | [List of blocking items] |
+
+## Stakeholder Sign-off
+
+- [ ] Product Owner: [Name]
+- [ ] Technical Lead: [Name]
+- [ ] UI/UX Designer: [Name]
+- [ ] QA Lead: [Name]
+
+---
+
+*Generated by Cline Captain v1.0.0*
+*Next steps: Use \`cc.implement "${specId}"\` to start TDD implementation*
+`;
+	}
+
+	/**
+	 * Analyze project context for better specifications
+	 */
+	async analyzeProjectContext() {
+		const context = {
+			projectType: 'unknown',
+			frontend: false,
+			backend: false,
+			database: false,
+			testing: false,
+			frameworks: [],
+		};
+
+		try {
+			const config = this.workspaceManager.config;
+			if (config && config.project) {
+				context.projectType = config.project.type || 'unknown';
+				context.frameworks = config.project.frameworks || [];
+
+				// Determine project capabilities
+				context.frontend = context.frameworks.some((fw) =>
+					['React', 'Vue', 'Angular', 'Next.js', 'Nuxt.js'].includes(fw)
+				);
+				context.backend =
+					context.projectType === 'nodejs' ||
+					context.frameworks.includes('Express');
+				context.testing = config.project.analysis?.hasTests || false;
+			}
+		} catch (error) {
+			this.logger.debug('Could not analyze project context:', error);
+		}
+
+		return context;
+	}
+
+	/**
+	 * Generate context section based on project analysis
+	 */
+	generateContextSection(context) {
+		if (context.projectType === 'unknown') {
+			return 'Project context analysis not available. Please review and add relevant technical context.';
+		}
+
+		let contextText = `This feature will be implemented in a ${context.projectType} project`;
+
+		if (context.frameworks.length > 0) {
+			contextText += ` using ${context.frameworks.join(', ')}`;
+		}
+
+		contextText += '.\\n\\n';
+
+		if (context.frontend) {
+			contextText +=
+				'- **Frontend**: User interface components and interactions\\n';
+		}
+		if (context.backend) {
+			contextText += '- **Backend**: API endpoints and business logic\\n';
+		}
+		if (context.testing) {
+			contextText += '- **Testing**: Existing test framework available\\n';
+		}
+
+		return contextText;
+	}
+
+	/**
+	 * Generate frontend requirements based on context
+	 */
+	generateFrontendRequirements(context) {
+		if (!context.frontend) {
+			return '- [ ] No frontend requirements identified';
+		}
+
+		return `- [ ] User interface components
+- [ ] State management (if complex)
+- [ ] Form validation and error handling
+- [ ] Responsive design considerations
+- [ ] Accessibility compliance
+- [ ] Loading states and feedback`;
+	}
+
+	/**
+	 * Generate backend requirements based on context
+	 */
+	generateBackendRequirements(context) {
+		if (!context.backend) {
+			return '- [ ] No backend requirements identified';
+		}
+
+		return `- [ ] API endpoint implementation
+- [ ] Business logic and validation
+- [ ] Error handling and logging
+- [ ] Authentication/authorization
+- [ ] Data persistence
+- [ ] Performance optimization`;
+	}
+
+	/**
+	 * Generate detailed architecture section
+	 */
+	generateDetailedArchitecture(context) {
+		let architecture = '';
+
+		if (context.frontend) {
+			architecture += `
+### Frontend Components
+- **UI Components**: [List of components to create/modify]
+- **State Management**: [Redux, Vuex, or component state]
+- **Routing**: [New routes or route modifications]
+`;
+		}
+
+		if (context.backend) {
+			architecture += `
+### Backend Services
+- **Controllers**: [API controllers and endpoints]
+- **Services**: [Business logic services]
+- **Models**: [Data models and schemas]
+- **Middleware**: [Authentication, validation, etc.]
+`;
+		}
+
+		return architecture || '- [ ] Architecture components to be defined';
+	}
+
+	/**
+	 * Generate technology stack section
+	 */
+	generateTechStackSection(context) {
+		let techStack = '';
+
+		if (context.frameworks.length > 0) {
+			techStack += `**Current Stack**: ${context.frameworks.join(', ')}\\n\\n`;
+		}
+
+		techStack += `**New Dependencies**: [List any new packages or tools needed]\\n`;
+		techStack += `**Development Tools**: [Testing, building, debugging tools]\\n`;
+		techStack += `**Deployment**: [Any deployment-specific requirements]`;
+
+		return techStack;
+	}
+
+	/**
+	 * Save specification to file system
+	 */
+	async saveSpecification(name, content, specId) {
+		const fileName = `${name.toLowerCase().replace(/[^a-z0-9]/g, '-')}.md`;
+		const result = await this.workspaceManager.createSpec(name, '');
+
+		// Overwrite with our generated content
+		const fs = require('fs-extra');
+		await fs.writeFile(result.filePath, content);
+
+		return {
+			...result,
+			specId,
+		};
+	}
+
+	/**
+	 * Update project tracking with new specification
+	 */
+	async updateProjectTracking(specFile) {
+		// This could integrate with project management tools
+		// For now, we'll just log the creation
+		this.logger.info(`Created specification: ${specFile.fileName}`);
+
+		// Future: Update project status, create GitHub issues, etc.
+	}
+
+	/**
+	 * Validate workflow parameters
+	 */
+	validateParameters(params) {
+		const { name, workspaceRoot } = params;
+
+		if (!name) {
+			return {
+				valid: false,
+				error: 'Feature name is required',
+			};
+		}
+
+		if (!workspaceRoot) {
+			return {
+				valid: false,
+				error: 'workspaceRoot is required',
+			};
+		}
+
+		// Validate name format (should be kebab-case)
+		if (!/^[a-z0-9-]+$/.test(name)) {
+			return {
+				valid: false,
+				error:
+					'Feature name should be in kebab-case (lowercase letters, numbers, and hyphens only)',
+			};
+		}
+
+		return { valid: true };
+	}
+
+	/**
+	 * Cancel the workflow
+	 */
+	async cancel() {
+		this.logger.info('Create specification workflow cancelled');
+	}
+}
+
+module.exports = { CreateSpecWorkflow };
