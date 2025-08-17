@@ -9,7 +9,7 @@ const path = require('path');
 class Logger {
 	constructor(module = 'DevCaptain') {
 		this.module = module;
-		this.logLevel = process.env.CLINE_CAPTAIN_LOG_LEVEL || 'info';
+		this.logLevel = process.env.DEV_CAPTAIN_LOG_LEVEL || 'info';
 		this.logFile = null;
 		this.enableConsole = true;
 		this.enableFile = false;

@@ -562,11 +562,11 @@ function handleGlobalOptions() {
 	const opts = program.opts();
 
 	if (opts.verbose) {
-		process.env.CLINE_CAPTAIN_LOG_LEVEL = 'debug';
+		process.env.DEV_CAPTAIN_LOG_LEVEL = 'debug';
 	}
 
 	if (opts.quiet) {
-		process.env.CLINE_CAPTAIN_LOG_LEVEL = 'error';
+		process.env.DEV_CAPTAIN_LOG_LEVEL = 'error';
 	}
 }
 

@@ -40,9 +40,9 @@ class StatusWorkflow {
 		];
 
 		this.examples = [
-			'cc.status',
-			'cc.status --format=json',
-			'cc.status --sections=overview,specs,progress',
+			'dc status',
+			'dc status --format=json',
+			'dc status --sections=overview,specs,progress',
 		];
 	}
 
@@ -248,7 +248,7 @@ class StatusWorkflow {
 				priority: 'high',
 				title: 'Run codebase analysis',
 				description: 'No recent codebase analysis found',
-				action: 'Run `cc.analyze` to get project insights',
+				action: 'Run `dc analyze` to get project insights',
 			});
 		}
 
@@ -478,7 +478,7 @@ Based on the current status, here are recommended next actions:
 	 * @returns {string} Summary report
 	 */
 	createSummaryReport(statusData) {
-		let summary = `CLINE CAPTAIN STATUS SUMMARY\\n`;
+		let summary = `DEV CAPTAIN STATUS SUMMARY\\n`;
 		summary += `Generated: ${new Date(statusData.generatedAt).toLocaleString()}\\n\\n`;
 
 		if (statusData.overview) {
