@@ -28,7 +28,7 @@ class InitializeWorkflow {
 			},
 		];
 
-		this.examples = ['dc.initialize', 'dc.initialize --force'];
+		this.examples = ['dj.initialize', 'dj.initialize --force'];
 	}
 
 	/**
@@ -59,7 +59,7 @@ class InitializeWorkflow {
 				return {
 					status: 'already_initialized',
 					message: 'Workspace is already initialized',
-					captainDir: `${workspaceRoot}/.dev-captain`,
+					captainDir: `${workspaceRoot}/.dev-jaanu`,
 				};
 			}
 
@@ -103,12 +103,12 @@ class InitializeWorkflow {
 			return {
 				status: 'initialized',
 				message: 'Workspace initialized successfully',
-				captainDir: `${workspaceRoot}/.dev-captain`,
+				captainDir: `${workspaceRoot}/.dev-jaanu`,
 				projectAnalysis,
 				nextSteps: [
-					'Run `dc.analyze` to get detailed codebase insights',
-					'Use `dc.create-spec` to plan new features',
-					'Check `dc.status` for project overview',
+					'Run `dj.analyze` to get detailed codebase insights',
+					'Use `dj.create-spec` to plan new features',
+					'Check `dj.status` for project overview',
 				],
 			};
 		} catch (error) {
@@ -307,15 +307,15 @@ ${analysis.mainFiles.map((file) => `- ${file}`).join('\\n')}
 ## Recommended Next Steps
 
 ### Immediate Actions
-1. **Analyze Codebase**: Run \`dc.analyze\` for detailed insights
-2. **Plan Features**: Use \`dc.create-spec\` for new development
-3. **Check Status**: Run \`dc.status\` for project overview
+1. **Analyze Codebase**: Run \`dj.analyze\` for detailed insights
+2. **Plan Features**: Use \`dj.create-spec\` for new development
+3. **Check Status**: Run \`dj.status\` for project overview
 
 ### Development Workflow
-1. **Research**: \`dc.research "topic"\` for technical exploration
-2. **Plan**: \`dc.create-spec "feature-name"\` for detailed planning
-3. **Implement**: \`dc.implement "spec-id"\` for TDD development
-4. **Review**: \`dc.review\` before merging
+1. **Research**: \`dj.research "topic"\` for technical exploration
+2. **Plan**: \`dj.create-spec "feature-name"\` for detailed planning
+3. **Implement**: \`dj.implement "spec-id"\` for TDD development
+4. **Review**: \`dj.review\` before merging
 
 ### Documentation
 - All specifications will be stored in \`specs/\`

@@ -34,7 +34,10 @@ class AIIntegration {
 			this.isInitialized = true;
 			this.logger.info('AI assistant integration initialized successfully');
 		} catch (error) {
-			this.logger.error('Failed to initialize AI assistant integration:', error);
+			this.logger.error(
+				'Failed to initialize AI assistant integration:',
+				error
+			);
 			throw error;
 		}
 	}
@@ -228,9 +231,9 @@ class AIIntegration {
 			})),
 			servers: [
 				{
-					name: 'dev-captain',
+					name: 'dev-jaanu',
 					description: 'Dev Captain workflow system',
-					endpoint: 'local://dev-captain',
+					endpoint: 'local://dev-jaanu',
 					tools: Array.from(this.mcpTools.keys()),
 				},
 			],
@@ -239,12 +242,7 @@ class AIIntegration {
 		};
 
 		// Save MCP configuration (this would be read by AI assistants)
-		const mcpPath = path.join(
-			process.cwd(),
-			'.dev-captain',
-			'mcp',
-			'tools.json'
-		);
+		const mcpPath = path.join(process.cwd(), '.dev-jaanu', 'mcp', 'tools.json');
 		await fs.ensureDir(path.dirname(mcpPath));
 		await fs.writeJson(mcpPath, mcpConfig, { spaces: 2 });
 
@@ -260,7 +258,7 @@ class AIIntegration {
 			name: 'Dev Captain Integration',
 			description: 'Development Workflow System',
 			commands: {
-				prefix: 'dc.',
+				prefix: 'dj.',
 				aliases: {
 					init: 'initialize',
 					spec: 'create-spec',
@@ -287,7 +285,7 @@ class AIIntegration {
 
 		const aiConfigPath = path.join(
 			process.cwd(),
-			'.dev-captain',
+			'.dev-jaanu',
 			'ai-config.json'
 		);
 		await fs.writeJson(aiConfigPath, aiConfig, { spaces: 2 });
@@ -507,7 +505,7 @@ class AIIntegration {
 						name: cmd.name,
 						description: cmd.description,
 						category: cmd.category,
-						usage: `dc.${cmd.name}`,
+						usage: `dj.${cmd.name}`,
 					})),
 					overview: this.getOverviewHelp(),
 				};
@@ -530,10 +528,10 @@ class AIIntegration {
 			description:
 				'Dev Captain is a development workflow system compatible with AI assistants',
 			quickStart: [
-				'1. Run `dc.initialize` to set up your project',
-				'2. Use `dc.analyze` to understand your codebase',
-				'3. Create specifications with `dc.create-spec "feature-name"`',
-				'4. Implement with `dc.implement "spec-id"`',
+				'1. Run `dj.initialize` to set up your project',
+				'2. Use `dj.analyze` to understand your codebase',
+				'3. Create specifications with `dj.create-spec "feature-name"`',
+				'4. Implement with `dj.implement "spec-id"`',
 			],
 			categories: {
 				setup: ['initialize', 'analyze'],
@@ -591,8 +589,8 @@ class AIIntegration {
 			case 'initialize':
 				// Suggest next actions to AI assistant
 				await this.suggestNextActions([
-					'Run analysis: dc.analyze',
-					'Create first specification: dc.create-spec "feature-name"',
+					'Run analysis: dj.analyze',
+					'Create first specification: dj.create-spec "feature-name"',
 				]);
 				break;
 
@@ -606,7 +604,7 @@ class AIIntegration {
 			case 'create-spec':
 				// Suggest implementation
 				await this.suggestNextActions([
-					`Start implementation: dc.implement "${data.specId}"`,
+					`Start implementation: dj.implement "${data.specId}"`,
 				]);
 				break;
 		}

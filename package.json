@@ -1,11 +1,11 @@
 {
-	"name": "@djsethi09/dev-captain",
+	"name": "@djsethi09/dev-jaanu",
 	"version": "1.0.0",
 	"description": "Development Workflow System - Intelligent project lifecycle management with systematic workflows for any development environment",
 	"main": "extension.js",
 	"bin": {
-		"dc": "./bin/cli.js",
-		"dev-captain": "./bin/cli.js"
+		"dj": "./bin/cli.js",
+		"dev-jaanu": "./bin/cli.js"
 	},
 	"scripts": {
 		"start": "node extension.js",
@@ -38,12 +38,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/djsethi09/dev-captain.git"
+		"url": "https://github.com/djsethi09/dev-jaanu.git"
 	},
 	"bugs": {
-		"url": "https://github.com/djsethi09/dev-captain/issues"
+		"url": "https://github.com/djsethi09/dev-jaanu/issues"
 	},
-	"homepage": "https://github.com/djsethi09/dev-captain#readme",
+	"homepage": "https://github.com/djsethi09/dev-jaanu#readme",
 	"engines": {
 		"node": ">=16.0.0",
 		"vscode": "^1.80.0"
@@ -54,74 +54,74 @@
 		"Programming Languages"
 	],
 	"activationEvents": [
-		"onCommand:dev-captain.initialize",
-		"onCommand:dev-captain.analyze",
-		"onCommand:dev-captain.create-spec",
-		"onCommand:dev-captain.implement",
-		"onCommand:dev-captain.status"
+		"onCommand:dev-jaanu.initialize",
+		"onCommand:dev-jaanu.analyze",
+		"onCommand:dev-jaanu.create-spec",
+		"onCommand:dev-jaanu.implement",
+		"onCommand:dev-jaanu.status"
 	],
 	"contributes": {
 		"commands": [
 			{
-				"command": "dev-captain.initialize",
+				"command": "dev-jaanu.initialize",
 				"title": "Initialize Project",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.analyze",
+				"command": "dev-jaanu.analyze",
 				"title": "Analyze Codebase",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.create-spec",
+				"command": "dev-jaanu.create-spec",
 				"title": "Create Feature Specification",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.create-adr",
+				"command": "dev-jaanu.create-adr",
 				"title": "Create Architecture Decision Record",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.implement",
+				"command": "dev-jaanu.implement",
 				"title": "Execute Implementation Workflow",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.research",
+				"command": "dev-jaanu.research",
 				"title": "Research Technical Topic",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.status",
+				"command": "dev-jaanu.status",
 				"title": "Show Project Status",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			},
 			{
-				"command": "dev-captain.focus",
+				"command": "dev-jaanu.focus",
 				"title": "Start Focused Development Session",
-				"category": "Dev Captain"
+				"category": "Dev Jaanu"
 			}
 		],
 		"configuration": {
-			"title": "Dev Captain",
+			"title": "Dev Jaanu",
 			"properties": {
-				"dev-captain.autoInitialize": {
+				"dev-jaanu.autoInitialize": {
 					"type": "boolean",
 					"default": true,
-					"description": "Automatically initialize Dev Captain in new workspaces"
+					"description": "Automatically initialize Dev Jaanu in new workspaces"
 				},
-				"dev-captain.workflowDirectory": {
+				"dev-jaanu.workflowDirectory": {
 					"type": "string",
-					"default": ".dev-captain",
-					"description": "Directory for Dev Captain files and documentation"
+					"default": ".dev-jaanu",
+					"description": "Directory for Dev Jaanu files and documentation"
 				},
-				"dev-captain.enableAI": {
+				"dev-jaanu.enableAI": {
 					"type": "boolean",
 					"default": true,
 					"description": "Enable AI assistant integration"
 				},
-				"dev-captain.defaultWorkflows": {
+				"dev-jaanu.defaultWorkflows": {
 					"type": "array",
 					"default": [
 						"tdd",

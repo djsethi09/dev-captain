@@ -25,7 +25,7 @@ Instead of ad-hoc development, Dev Captain provides proven workflows for:
 **Interactive installer:**
 
 ```bash
-npx @djsethi09/dev-captain
+npx @djsethi09/dev-jaanu
 ```
 
 The installer will:
@@ -41,28 +41,28 @@ The installer will:
 
 ### 📋 Project Setup & Analysis
 
-- **`dc initialize`** - Analyze and set up project documentation
-- **`dc analyze`** - Comprehensive codebase analysis using AI
-- **`dc setup-docs`** - Create organized documentation structure
+- **`dj initialize`** - Analyze and set up project documentation
+- **`dj analyze`** - Comprehensive codebase analysis using AI
+- **`dj setup-docs`** - Create organized documentation structure
 
 ### 📝 Requirements & Planning
 
-- **`dc create-spec "feature"`** - Feature specifications with AI assistance
-- **`dc create-stories "epic"`** - Generate user stories from high-level requirements
-- **`dc create-adr "decision"`** - Architecture Decision Records with research
-- **`dc research "topic"`** - Systematic technical research with AI
+- **`dj create-spec "feature"`** - Feature specifications with AI assistance
+- **`dj create-stories "epic"`** - Generate user stories from high-level requirements
+- **`dj create-adr "decision"`** - Architecture Decision Records with research
+- **`dj research "topic"`** - Systematic technical research with AI
 
 ### ⚙️ Implementation
 
-- **`dc implement "spec-id"`** - Test-driven development workflow
-- **`dc focus "task"`** - Focused development sessions
-- **`dc review`** - Prepare code for review with AI assistance
-- **`dc status`** - Comprehensive project status
+- **`dj implement "spec-id"`** - Test-driven development workflow
+- **`dj focus "task"`** - Focused development sessions
+- **`dj review`** - Prepare code for review with AI assistance
+- **`dj status`** - Comprehensive project status
 
 ### 🔧 Management
 
-- **`dc sync-issues`** - Synchronize with external project management tools
-- **`dc update-roadmap`** - Update project roadmap based on current status
+- **`dj sync-issues`** - Synchronize with external project management tools
+- **`dj update-roadmap`** - Update project roadmap based on current status
 
 ## 🔄 Workflow Examples
 
@@ -70,31 +70,31 @@ The installer will:
 
 ```bash
 # 1. Research and plan with AI assistance
-dc research "authentication patterns for Node.js"
-dc create-adr "JWT vs session-based authentication"
+dj research "authentication patterns for Node.js"
+dj create-adr "JWT vs session-based authentication"
 
 # 2. Create comprehensive specification
-dc create-spec "user authentication system"
+dj create-spec "user authentication system"
 
 # 3. Implement with TDD and AI assistance
-dc implement "auth-001"
+dj implement "auth-001"
 
 # 4. Review and document
-dc review
-dc generate-docs
+dj review
+dj generate-docs
 ```
 
 ### Project Analysis and Planning
 
 ```bash
 # Analyze existing codebase with AI
-dc analyze
+dj analyze
 
 # Plan new features based on analysis
-dc create-stories "user dashboard enhancement"
+dj create-stories "user dashboard enhancement"
 
 # Track progress
-dc status
+dj status
 ```
 
 ## 📁 Directory Structure
@@ -102,7 +102,7 @@ dc status
 After installation, Dev Captain creates an organized workspace:
 
 ```
-.dev-captain/
+.dev-jaanu/
 ├── commands/            # All available commands
 ├── docs/               # Generated documentation
 ├── research/           # Technical research reports
@@ -110,7 +110,7 @@ After installation, Dev Captain creates an organized workspace:
 ├── specs/              # Feature specifications
 ├── workflows/          # Custom workflow definitions
 ├── mcp/               # Model Context Protocol configurations
-└── dc.md              # Complete reference guide
+└── dj.md              # Complete reference guide
 ```
 
 ## 🤖 AI Assistant Integration Features
@@ -140,10 +140,10 @@ Dev Captain can be configured through VS Code settings:
 
 ```json
 {
-	"dev-captain.autoInitialize": true,
-	"dev-captain.workflowDirectory": ".dev-captain",
-	"dev-captain.enableMCP": true,
-	"dev-captain.defaultWorkflows": ["tdd", "documentation", "review"]
+	"dev-jaanu.autoInitialize": true,
+	"dev-jaanu.workflowDirectory": ".dev-jaanu",
+	"dev-jaanu.enableMCP": true,
+	"dev-jaanu.defaultWorkflows": ["tdd", "documentation", "review"]
 }
 ```
 
@@ -169,8 +169,8 @@ Dev Captain can be configured through VS Code settings:
 
 ```bash
 # Clone and test locally
-git clone https://github.com/djsethi09/dev-captain.git
-cd dev-captain
+git clone https://github.com/djsethi09/dev-jaanu.git
+cd dev-jaanu
 npm install
 npm run build
 
@@ -180,7 +180,7 @@ npm run install:global
 
 ### Custom Workflows
 
-Create custom workflows in `.dev-captain/workflows/`:
+Create custom workflows in `.dev-jaanu/workflows/`:
 
 ```yaml
 name: 'custom-feature-workflow'
@@ -220,8 +220,8 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 **Ready to get started?**
 
-1. **Install:** `npx @djsethi09/dev-captain`
-2. **Initialize:** Open VS Code and run "Dev Captain: Initialize Project"
-3. **Begin developing:** Use `dc analyze` to understand your codebase
+1. **Install:** `npx @djsethi09/dev-jaanu`
+2. **Initialize:** Open VS Code and run "Dev Jaanu: Initialize Project"
+3. **Begin developing:** Use `dj analyze` to understand your codebase
 
-For more information, visit [djsethi09.com/dev-captain](https://djsethi09.com/dev-captain)
+For more information, visit [djsethi09.com/dev-jaanu](https://djsethi09.com/dev-jaanu)

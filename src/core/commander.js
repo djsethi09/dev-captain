@@ -175,7 +175,7 @@ class Commander {
 			category: workflow.category,
 			parameters: workflow.parameters,
 			examples: workflow.examples || [],
-			usage: workflow.usage || `dc.${commandName}`,
+			usage: workflow.usage || `dj.${commandName}`,
 		};
 	}
 
