@@ -29,8 +29,8 @@ async function initializeComponents() {
 
 // CLI Configuration
 program
-	.name('dc')
-	.alias('dev-captain')
+	.name('dj')
+	.alias('dev-jaanu')
 	.description(
 		'Development Workflow System - Intelligent project lifecycle management'
 	)
@@ -144,6 +144,17 @@ program
 	.description('List all feature specifications')
 	.action(async (options) => {
 		await listSpecifications(options);
+	});
+
+// Implement command
+program
+	.command('implement <specId>')
+	.description('Start TDD implementation for a specification')
+	.action(async (specId, options) => {
+		await handleCommand('implement', {
+			specId,
+			workspaceRoot: getWorkspaceRoot(options),
+		});
 	});
 
 // Help command override for better formatting
@@ -401,7 +412,7 @@ async function listSpecifications(options) {
 			console.log(chalk.yellow('📭 No specifications found'));
 			console.log(
 				chalk.gray(
-					'Create your first specification with: dc create-spec "feature-name"'
+					'Create your first specification with: dj create-spec "feature-name"'
 				)
 			);
 			return;
@@ -449,10 +460,10 @@ async function handleInstall(options) {
 		console.log(chalk.green('\\n🎉 Installation completed successfully!'));
 		console.log(chalk.yellow('\\n📋 Next steps:'));
 		console.log(
-			chalk.yellow('  • Run "dc analyze" to understand your codebase')
+			chalk.yellow('  • Run "dj analyze" to understand your codebase')
 		);
-		console.log(chalk.yellow('  • Use "dc create-spec" to plan new features'));
-		console.log(chalk.yellow('  • Check "dc status" for project overview'));
+		console.log(chalk.yellow('  • Use "dj create-spec" to plan new features'));
+		console.log(chalk.yellow('  • Check "dj status" for project overview'));
 	} catch (error) {
 		console.error(chalk.red(`Installation failed: ${error.message}`));
 		process.exit(1);
@@ -471,26 +482,26 @@ async function showGeneralHelp() {
 	);
 
 	console.log(chalk.yellow('📋 Quick Start:'));
-	console.log('  dc init                    Initialize workspace');
-	console.log('  dc analyze                 Analyze codebase');
-	console.log('  dc create-spec "feature"   Create specification');
-	console.log('  dc status                  Show project status');
+	console.log('  dj init                    Initialize workspace');
+	console.log('  dj analyze                 Analyze codebase');
+	console.log('  dj create-spec "feature"   Create specification');
+	console.log('  dj status                  Show project status');
 	console.log();
 
 	console.log(chalk.yellow('⚙️  Setup Commands:'));
-	console.log('  dc initialize              Set up Dev Captain workspace');
-	console.log('  dc install                 Install in current workspace');
-	console.log('  dc interactive             Start interactive mode');
+	console.log('  dj initialize              Set up Dev Captain workspace');
+	console.log('  dj install                 Install in current workspace');
+	console.log('  dj interactive             Start interactive mode');
 	console.log();
 
 	console.log(chalk.yellow('📊 Analysis Commands:'));
-	console.log('  dc analyze                 Comprehensive codebase analysis');
-	console.log('  dc status                  Project status and progress');
+	console.log('  dj analyze                 Comprehensive codebase analysis');
+	console.log('  dj status                  Project status and progress');
 	console.log();
 
 	console.log(chalk.yellow('📋 Planning Commands:'));
-	console.log('  dc create-spec <name>      Create feature specification');
-	console.log('  dc list-specs              List all specifications');
+	console.log('  dj create-spec <name>      Create feature specification');
+	console.log('  dj list-specs              List all specifications');
 	console.log();
 
 	console.log(chalk.yellow('🔧 Options:'));
@@ -499,8 +510,8 @@ async function showGeneralHelp() {
 	console.log('  --workspace <path>         Specify workspace directory');
 	console.log();
 
-	console.log(chalk.gray('For command-specific help: dc help <command>'));
-	console.log(chalk.gray('For interactive mode: dc interactive'));
+	console.log(chalk.gray('For command-specific help: dj help <command>'));
+	console.log(chalk.gray('For interactive mode: dj interactive'));
 }
 
 /**

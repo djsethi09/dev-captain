@@ -3,10 +3,11 @@ const { InitializeWorkflow } = require('../workflows/initialize');
 const { AnalyzeWorkflow } = require('../workflows/analyze');
 const { CreateSpecWorkflow } = require('../workflows/createSpec');
 const { StatusWorkflow } = require('../workflows/status');
+const { ImplementWorkflow } = require('../workflows/implement');
 
 /**
  * Command Registry and Execution Engine
- * Central hub for all Dev Captain commands and workflows
+ * Central hub for all Dev Jaanu commands and workflows
  */
 class Commander {
 	constructor(workspaceManager) {
@@ -27,6 +28,7 @@ class Commander {
 			new AnalyzeWorkflow(this.workspaceManager),
 			new CreateSpecWorkflow(this.workspaceManager),
 			new StatusWorkflow(this.workspaceManager),
+			new ImplementWorkflow(this.workspaceManager),
 		];
 
 		workflows.forEach((workflow) => {

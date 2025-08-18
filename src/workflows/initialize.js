@@ -2,13 +2,13 @@ const { Logger } = require('../core/logger');
 
 /**
  * Initialize Workflow
- * Sets up Dev Captain workspace structure and configuration
+ * Sets up Dev Jaanu workspace structure and configuration
  */
 class InitializeWorkflow {
 	constructor(workspaceManager) {
 		this.name = 'initialize';
 		this.description =
-			'Initialize Dev Captain workspace with documentation structure';
+			'Initialize Dev Jaanu workspace with documentation structure';
 		this.category = 'setup';
 		this.workspaceManager = workspaceManager;
 		this.logger = new Logger('InitializeWorkflow');
@@ -324,7 +324,7 @@ ${analysis.mainFiles.map((file) => `- ${file}`).join('\\n')}
 
 ---
 Generated: ${new Date().toISOString()}
-Dev Captain v${this.workspaceManager.config.version}
+Dev Jaanu v${this.workspaceManager.config.version}
 `;
 
 		const overviewPath = path.join(

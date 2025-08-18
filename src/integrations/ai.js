@@ -50,7 +50,7 @@ class AIIntegration {
 
 		// Core workflow execution tool
 		this.registerTool('dev_captain_execute', {
-			description: 'Execute Dev Captain workflows and commands',
+			description: 'Execute Dev Jaanu workflows and commands',
 			parameters: {
 				type: 'object',
 				properties: {
@@ -184,7 +184,7 @@ class AIIntegration {
 		// Workflow help tool
 		this.registerTool('dev_captain_help', {
 			description:
-				'Get help information about Dev Captain commands and workflows',
+				'Get help information about Dev Jaanu commands and workflows',
 			parameters: {
 				type: 'object',
 				properties: {
@@ -232,7 +232,7 @@ class AIIntegration {
 			servers: [
 				{
 					name: 'dev-jaanu',
-					description: 'Dev Captain workflow system',
+					description: 'Dev Jaanu workflow system',
 					endpoint: 'local://dev-jaanu',
 					tools: Array.from(this.mcpTools.keys()),
 				},
@@ -253,9 +253,9 @@ class AIIntegration {
 	 * Configure AI assistant-specific settings
 	 */
 	async configureAISettings() {
-		// Create AI assistant configuration that integrates with Dev Captain
+		// Create AI assistant configuration that integrates with Dev Jaanu
 		const aiConfig = {
-			name: 'Dev Captain Integration',
+			name: 'Dev Jaanu Integration',
 			description: 'Development Workflow System',
 			commands: {
 				prefix: 'dj.',
@@ -526,7 +526,7 @@ class AIIntegration {
 	getOverviewHelp() {
 		return {
 			description:
-				'Dev Captain is a development workflow system compatible with AI assistants',
+				'Dev Jaanu is a development workflow system compatible with AI assistants',
 			quickStart: [
 				'1. Run `dj.initialize` to set up your project',
 				'2. Use `dj.analyze` to understand your codebase',

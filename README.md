@@ -1,19 +1,19 @@
-# Dev Captain: Development Workflow System
+# Dev Jaanu: Development Workflow System
 
 > **Your comprehensive development lifecycle management toolkit**
 
-Dev Captain is an intelligent development workflow system that guides you through requirements gathering, planning, implementation, and project management. Think of it as your senior technical lead who can analyze requirements, design systems, implement features, and coordinate with any AI assistant seamlessly.
+Dev Jaanu is an intelligent development workflow system that guides you through requirements gathering, planning, implementation, and project management. Think of it as your senior technical lead who can analyze requirements, design systems, implement features, and coordinate with any AI assistant seamlessly.
 
-## 🎯 What is Dev Captain?
+## 🎯 What is Dev Jaanu?
 
-Dev Captain transforms your development workflow by providing:
+Dev Jaanu transforms your development workflow by providing:
 
 - **📋 Systematic Workflows** - Structured approaches to common development tasks
 - **🏗️ Complete Lifecycle Coverage** - From requirements to deployment
 - **🔍 Documentation & Tracking** - Organized outputs and progress tracking
 - **🤖 AI-Assistant Compatible** - Works with any AI assistant (Claude, ChatGPT, Cursor AI, etc.)
 
-Instead of ad-hoc development, Dev Captain provides proven workflows for:
+Instead of ad-hoc development, Dev Jaanu provides proven workflows for:
 
 - **Requirements & Planning** - Specifications, user stories, research, and architectural decisions
 - **Implementation** - Test-driven development with AI assistance and progress tracking
@@ -31,7 +31,7 @@ npx @djsethi09/dev-jaanu
 The installer will:
 
 - 🔍 Auto-detect your development environment
-- 🎯 Install the appropriate Dev Captain integration
+- 🎯 Install the appropriate Dev Jaanu integration
 - 📦 Set up the complete workflow system
 - ✅ Configure AI assistant tools (optional)
 
@@ -99,7 +99,7 @@ dj status
 
 ## 📁 Directory Structure
 
-After installation, Dev Captain creates an organized workspace:
+After installation, Dev Jaanu creates an organized workspace:
 
 ```
 .dev-jaanu/
@@ -136,7 +136,7 @@ After installation, Dev Captain creates an organized workspace:
 
 ## 🔧 Configuration
 
-Dev Captain can be configured through VS Code settings:
+Dev Jaanu can be configured through VS Code settings:
 
 ```json
 {

@@ -1,33 +1,33 @@
-# Getting Started with Dev Captain
+# Getting Started with Dev Jaanu
 
-Welcome to Dev Captain! This guide will help you get up and running with the AI development workflow system designed for modern development environments.
+Welcome to Dev Jaanu! This guide will help you get up and running with the AI development workflow system designed for modern development environments.
 
 ## Quick Start
 
 ### 1. Installation
 
-Install Dev Captain in your project:
+Install Dev Jaanu in your project:
 
 ```bash
 # Using npx (recommended)
-npx @djsethi09/dev-captain
+npx @djsethi09/dev-jaanu
 
 # Or install globally
-npm install -g @djsethi09/dev-captain
+npm install -g @djsethi09/dev-jaanu
 ```
 
 ### 2. Initialize Your Project
 
-Navigate to your project directory and initialize Dev Captain:
+Navigate to your project directory and initialize Dev Jaanu:
 
 ```bash
 cd your-project
-dc initialize
+dj initialize
 ```
 
 This will:
 
-- ✅ Create `.dev-captain/` directory structure
+- ✅ Create `.dev-jaanu/` directory structure
 - ✅ Analyze your project type and frameworks
 - ✅ Generate initial documentation
 - ✅ Set up MCP configuration for AI assistant integration
@@ -37,7 +37,7 @@ This will:
 Get insights into your project structure:
 
 ```bash
-dc analyze
+dj analyze
 ```
 
 Options:
@@ -51,7 +51,7 @@ Options:
 Plan a new feature with detailed specifications:
 
 ```bash
-dc create-spec "user-authentication" -d "JWT-based authentication system"
+dj create-spec "user-authentication" -d "JWT-based authentication system"
 ```
 
 This creates a comprehensive specification with:
@@ -67,13 +67,13 @@ This creates a comprehensive specification with:
 View your project's current state:
 
 ```bash
-dc status
+dj status
 ```
 
 Or get a quick summary:
 
 ```bash
-dc status --format=summary
+dj status --format=summary
 ```
 
 ## Core Workflows
@@ -83,26 +83,26 @@ dc status --format=summary
 1. **Research & Planning**
 
    ```bash
-   dc research "authentication patterns"
-   dc create-adr "JWT vs session authentication"
+   dj research "authentication patterns"
+   dj create-adr "JWT vs session authentication"
    ```
 
 2. **Specification**
 
    ```bash
-   dc create-spec "user-login" -d "User login functionality"
+   dj create-spec "user-login" -d "User login functionality"
    ```
 
 3. **Implementation** (Coming Soon)
 
    ```bash
-   dc implement "spec-id"
+   dj implement "spec-id"
    ```
 
 4. **Review & Documentation**
    ```bash
-   dc status
-   dc review
+   dj status
+   dj review
    ```
 
 ### Project Analysis Workflow
@@ -110,20 +110,20 @@ dc status --format=summary
 1. **Initial Analysis**
 
    ```bash
-   dc initialize
-   dc analyze --depth=standard
+   dj initialize
+   dj analyze --depth=standard
    ```
 
 2. **Regular Check-ins**
 
    ```bash
-   dc status
-   dc list-specs
+   dj status
+   dj list-specs
    ```
 
 3. **Deep Insights**
    ```bash
-   dc analyze --depth=deep --focus=security,performance
+   dj analyze --depth=deep --focus=security,performance
    ```
 
 ## Interactive Mode
@@ -131,7 +131,7 @@ dc status --format=summary
 For guided assistance, use interactive mode:
 
 ```bash
-dc interactive
+dj interactive
 ```
 
 This provides a menu-driven interface for:
@@ -143,12 +143,12 @@ This provides a menu-driven interface for:
 
 ## Directory Structure
 
-After initialization, Dev Captain creates:
+After initialization, Dev Jaanu creates:
 
 ```
-.dev-captain/
+.dev-jaanu/
 ├── config.yaml              # Project configuration
-├── dc.md                    # Main reference guide
+├── dj.md                    # Main reference guide
 ├── commands/                # Available commands
 ├── docs/                    # Generated documentation
 │   ├── project-overview.md  # Project analysis
@@ -168,29 +168,29 @@ After initialization, Dev Captain creates:
 
 ### Setup Commands
 
-- `dc initialize` - Set up Dev Captain workspace
-- `dc install` - Install and configure for current workspace
+- `dj initialize` - Set up Dev Jaanu workspace
+- `dj install` - Install and configure for current workspace
 
 ### Analysis Commands
 
-- `dc analyze` - Comprehensive codebase analysis
-- `dc status` - Project status and progress tracking
+- `dj analyze` - Comprehensive codebase analysis
+- `dj status` - Project status and progress tracking
 
 ### Planning Commands
 
-- `dc create-spec <name>` - Create feature specification
-- `dc list-specs` - List all specifications
-- `dc research <topic>` - Research technical topics (Coming Soon)
-- `dc create-adr <title>` - Create Architecture Decision Record (Coming Soon)
+- `dj create-spec <name>` - Create feature specification
+- `dj list-specs` - List all specifications
+- `dj research <topic>` - Research technical topics (Coming Soon)
+- `dj create-adr <title>` - Create Architecture Decision Record (Coming Soon)
 
 ### Management Commands
 
-- `dc interactive` - Start interactive mode
-- `dc help [command]` - Get help information
+- `dj interactive` - Start interactive mode
+- `dj help [command]` - Get help information
 
 ## Configuration
 
-Customize Dev Captain by editing `.dev-captain/config.yaml`:
+Customize Dev Jaanu by editing `.dev-jaanu/config.yaml`:
 
 ```yaml
 version: '1.0.0'
@@ -211,30 +211,30 @@ integrations:
 
 ## VS Code Integration
 
-Dev Captain provides VS Code commands adcessible via Command Palette (`Ctrl+Shift+P`):
+Dev Jaanu provides VS Code commands adcessible via Command Palette (`Ctrl+Shift+P`):
 
-- **Dev Captain: Initialize Project**
-- **Dev Captain: Analyze Codebase**
-- **Dev Captain: Create Feature Specification**
-- **Dev Captain: Show Project Status**
+- **Dev Jaanu: Initialize Project**
+- **Dev Jaanu: Analyze Codebase**
+- **Dev Jaanu: Create Feature Specification**
+- **Dev Jaanu: Show Project Status**
 
 ## AI Assistant Integration
 
-Dev Captain integrates seamlessly with AI assistants through Model Context Protocol (MCP):
+Dev Jaanu integrates seamlessly with AI assistants through Model Context Protocol (MCP):
 
 ### Available MCP Tools
 
-1. **dev_captain_execute** - Execute any Dev Captain command
-2. **dev_captain_status** - Get project status
-3. **dev_captain_specs** - Manage specifications
-4. **dev_captain_analyze** - Run codebase analysis
-5. **dev_captain_help** - Get help information
+1. **dev_jaanu_execute** - Execute any Dev Jaanu command
+2. **dev_jaanu_status** - Get project status
+3. **dev_jaanu_specs** - Manage specifications
+4. **dev_jaanu_analyze** - Run codebase analysis
+5. **dev_jaanu_help** - Get help information
 
 ### Using with AI Assistants
 
 With compatible AI assistants, you can use natural language commands like:
 
-- "Initialize Dev Captain for this project"
+- "Initialize Dev Jaanu for this project"
 - "Analyze the codebase structure"
 - "Create a specification for user authentication"
 - "Show me the project status"
@@ -243,7 +243,7 @@ With compatible AI assistants, you can use natural language commands like:
 
 ### 1. Regular Analysis
 
-Run `dc analyze` regularly to keep insights up to date, especially after:
+Run `dj analyze` regularly to keep insights up to date, especially after:
 
 - Adding new dependencies
 - Significant code changes
@@ -263,7 +263,7 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 
 ### 4. Status Monitoring
 
-- Check `dc status` before starting new work
+- Check `dj status` before starting new work
 - Use summary format for quick overviews
 - Address high-priority recommendations promptly
 
@@ -274,15 +274,15 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 1. **Command not found**
 
    ```bash
-   # Ensure Dev Captain is installed
-   npm list -g @djsethi09/dev-captain
+   # Ensure Dev Jaanu is installed
+   npm list -g @djsethi09/dev-jaanu
    ```
 
 2. **Permission errors**
 
    ```bash
    # Check directory permissions
-   ls -la .dev-captain/
+   ls -la .dev-jaanu/
    ```
 
 3. **VS Code integration not working**
@@ -292,18 +292,18 @@ Run `dc analyze` regularly to keep insights up to date, especially after:
 
 ### Getting Help
 
-- Use `dc help` for command overview
-- Use `dc help <command>` for specific command help
-- Use `dc interactive` for guided assistance
-- Check the generated documentation in `.dev-captain/docs/`
+- Use `dj help` for command overview
+- Use `dj help <command>` for specific command help
+- Use `dj interactive` for guided assistance
+- Check the generated documentation in `.dev-jaanu/docs/`
 
 ## Next Steps
 
 1. **Explore Examples**: Check out the examples in `/docs/examples/`
-2. **Customize Workflows**: Add custom workflows in `.dev-captain/workflows/`
+2. **Customize Workflows**: Add custom workflows in `.dev-jaanu/workflows/`
 3. **Integrate with Team**: Share configurations and best practices
 4. **Advanced Features**: Explore deep analysis, security scanning, and performance insights
 
 ---
 
-Happy coding with Dev Captain! 🚀
+Happy coding with Dev Jaanu! 🚀

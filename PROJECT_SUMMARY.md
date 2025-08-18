@@ -1,8 +1,8 @@
-# Dev Captain - Project Implementation Summary
+# Dev Jaanu - Project Implementation Summary
 
 ## 🎯 Project Overview
 
-**Dev Captain** is a comprehensive AI development workflow system designed for modern development environments. It provides systematic workflows for the complete development lifecycle, from requirements gathering to implementation and project management.
+**Dev Jaanu** is a comprehensive AI development workflow system designed for modern development environments. It provides systematic workflows for the complete development lifecycle, from requirements gathering to implementation and project management.
 
 ## ✅ Implementation Status: COMPLETE
 
@@ -84,7 +84,7 @@ All major components have been successfully implemented and tested:
 ## 🏗️ Architecture
 
 ```
-Dev Captain Architecture:
+Dev Jaanu Architecture:
 
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   VS Code       │    │      CLI        │    │     AI Assistant       │
@@ -216,7 +216,7 @@ While the core system is complete, potential enhancements include:
 
 ## 🚀 Ready for Use
 
-Dev Captain is now **production-ready** and can be:
+Dev Jaanu is now **production-ready** and can be:
 
 1. **Published to NPM**: Ready for `npm install -g @djsethi09/dev-jaanu`
 2. **VS Code Marketplace**: Extension ready for publication
@@ -234,4 +234,4 @@ Dev Captain is now **production-ready** and can be:
 
 ---
 
-**Dev Captain is complete and ready to transform AI-assisted development workflows!** 🚀
+**Dev Jaanu is complete and ready to transform AI-assisted development workflows!** 🚀

@@ -3,7 +3,7 @@ const fs = require('fs-extra');
 const path = require('path');
 
 /**
- * Logging System for Dev Captain
+ * Logging System for Dev Jaanu
  * Provides structured logging with different levels and output formats
  */
 class Logger {

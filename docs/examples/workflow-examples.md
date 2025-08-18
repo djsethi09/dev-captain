@@ -14,26 +14,26 @@ You're working on a Node.js web application and need to add user authentication 
 
 ```bash
 # If not already initialized
-dc initialize
+dj initialize
 
 # Analyze current codebase
-dc analyze --depth=standard
+dj analyze --depth=standard
 ```
 
 #### 2. Research and Plan
 
 ```bash
 # Research authentication patterns (coming soon)
-# dc research "JWT vs session authentication for Node.js"
+# dj research "JWT vs session authentication for Node.js"
 
 # Create specification
-dc create-spec "user-authentication" \
+dj create-spec "user-authentication" \
   -d "Secure user authentication system with JWT tokens"
 ```
 
 #### 3. Review Generated Specification
 
-The specification will be created at `.dev-captain/specs/user-authentication.md`:
+The specification will be created at `.dev-jaanu/specs/user-authentication.md`:
 
 ```markdown
 # Feature Specification: user-authentication
@@ -69,7 +69,7 @@ Secure user authentication system with JWT tokens
 #### 4. Check Progress
 
 ```bash
-dc status
+dj status
 ```
 
 #### 5. Implementation (Manual for now)
@@ -87,7 +87,7 @@ Based on the specification, implement the features:
 As you complete tasks, update the specification by checking off completed items and run:
 
 ```bash
-dc status
+dj status
 ```
 
 ## Example 2: API Performance Optimization
@@ -101,20 +101,20 @@ Your API is experiencing performance issues and you need to identify and fix bot
 #### 1. Deep Analysis
 
 ```bash
-dc analyze --depth=deep --focus=performance,architecture
+dj analyze --depth=deep --focus=performance,architecture
 ```
 
 #### 2. Create Optimization Specification
 
 ```bash
-dc create-spec "api-performance-optimization" \
+dj create-spec "api-performance-optimization" \
   -d "Improve API response times and throughput" \
   --template=detailed
 ```
 
 #### 3. Review Analysis Report
 
-Check the generated analysis report in `.dev-captain/docs/analysis-*.md` for:
+Check the generated analysis report in `.dev-jaanu/docs/analysis-*.md` for:
 
 - Performance recommendations
 - Architecture patterns
@@ -141,26 +141,26 @@ Adding a real-time chat feature to your application.
 
 ```bash
 # Initialize if new project
-dc initialize
+dj initialize
 
 # Get current status
-dc status --format=summary
+dj status --format=summary
 ```
 
 #### 2. Research Phase
 
 ```bash
 # Research real-time technologies (coming soon)
-# dc research "WebSocket vs Server-Sent Events for chat"
+# dj research "WebSocket vs Server-Sent Events for chat"
 
 # Create architecture decision record (coming soon)
-# dc create-adr "Real-time communication strategy"
+# dj create-adr "Real-time communication strategy"
 ```
 
 #### 3. Feature Planning
 
 ```bash
-dc create-spec "real-time-chat" \
+dj create-spec "real-time-chat" \
   -d "Real-time messaging system with WebSocket support" \
   --template=detailed
 ```
@@ -200,13 +200,13 @@ Break down the feature into phases:
 
 ```bash
 # Regular status checks
-dc status
+dj status
 
 # List all specifications
-dc list-specs
+dj list-specs
 
 # View detailed progress
-dc status --sections=specs,progress
+dj status --sections=specs,progress
 ```
 
 ## Example 4: Code Quality Improvement
@@ -220,7 +220,7 @@ Improving overall code quality and maintainability.
 #### 1. Comprehensive Analysis
 
 ```bash
-dc analyze --depth=deep --focus=architecture,dependencies,tests,security
+dj analyze --depth=deep --focus=architecture,dependencies,tests,security
 ```
 
 #### 2. Review Recommendations
@@ -235,7 +235,7 @@ Check the analysis report for:
 #### 3. Create Improvement Specification
 
 ```bash
-dc create-spec "code-quality-improvements" \
+dj create-spec "code-quality-improvements" \
   -d "Systematic code quality and maintainability improvements"
 ```
 
@@ -252,10 +252,10 @@ Based on analysis, plan improvements:
 
 ```bash
 # Check progress regularly
-dc status
+dj status
 
 # Re-analyze after changes
-dc analyze --depth=standard
+dj analyze --depth=standard
 ```
 
 ## Example 5: Team Onboarding
@@ -269,15 +269,15 @@ Onboarding new team members to an existing project.
 #### 1. Generate Project Overview
 
 ```bash
-dc initialize  # If not already done
-dc analyze --depth=standard
-dc status --format=markdown
+dj initialize  # If not already done
+dj analyze --depth=standard
+dj status --format=markdown
 ```
 
 #### 2. Create Onboarding Specification
 
 ```bash
-dc create-spec "team-onboarding" \
+dj create-spec "team-onboarding" \
   -d "Comprehensive onboarding process for new team members"
 ```
 
@@ -285,26 +285,26 @@ dc create-spec "team-onboarding" \
 
 New team members can review:
 
-- `.dev-captain/docs/project-overview.md` - Project structure and technologies
-- `.dev-captain/docs/analysis-*.md` - Codebase insights
-- `.dev-captain/specs/` - Feature specifications
-- `.dev-captain/dc.md` - Complete reference guide
+- `.dev-jaanu/docs/project-overview.md` - Project structure and technologies
+- `.dev-jaanu/docs/analysis-*.md` - Codebase insights
+- `.dev-jaanu/specs/` - Feature specifications
+- `.dev-jaanu/dj.md` - Complete reference guide
 
 #### 4. Interactive Exploration
 
 ```bash
 # New team members can use interactive mode
-dc interactive
+dj interactive
 ```
 
 ## Best Practices from Examples
 
 ### 1. Start with Analysis
 
-Always begin with `dc analyze` to understand the current state:
+Always begin with `dj analyze` to understand the current state:
 
 ```bash
-dc analyze --depth=standard
+dj analyze --depth=standard
 ```
 
 ### 2. Use Appropriate Templates
@@ -318,8 +318,8 @@ dc analyze --depth=standard
 Monitor progress frequently:
 
 ```bash
-dc status --format=summary  # Quick overview
-dc status                   # Detailed report
+dj status --format=summary  # Quick overview
+dj status                   # Detailed report
 ```
 
 ### 4. Specification-Driven Development
@@ -343,7 +343,7 @@ Use analysis recommendations to:
 ### Getting Started
 
 ```bash
-dc interactive
+dj interactive
 ```
 
 Choose from menu options:
@@ -381,11 +381,11 @@ Use natural language with your AI assistant:
 
 ### Git Integration
 
-Consider adding `.dev-captain/` to your repository:
+Consider adding `.dev-jaanu/` to your repository:
 
 ```bash
 # Add to version control
-git add .dev-captain/
+git add .dev-jaanu/
 git commit -m "Add Dev Captain workspace configuration"
 ```
 
@@ -397,15 +397,15 @@ For large projects:
 
 ```bash
 # Use quick analysis initially
-dc analyze --depth=quick
+dj analyze --depth=quick
 
 # Focus on specific areas
-dc analyze --focus=architecture,dependencies
+dj analyze --focus=architecture,dependencies
 ```
 
 ### Multiple Team Members
 
-- Share `.dev-captain/config.yaml` configuration
+- Share `.dev-jaanu/config.yaml` configuration
 - Keep specifications in version control
 - Use consistent naming conventions
 
@@ -415,8 +415,8 @@ Add to CI pipeline:
 
 ```bash
 # Analyze on pull requests
-dc analyze --depth=quick
-dc status --format=json
+dj analyze --depth=quick
+dj status --format=json
 ```
 
 ---

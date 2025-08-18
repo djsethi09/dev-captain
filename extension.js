@@ -7,7 +7,7 @@ const { AIIntegration } = require('./src/integrations/ai');
 const { Logger } = require('./src/core/logger');
 
 /**
- * VS Code Extension Entry Point for Dev Captain
+ * VS Code Extension Entry Point for Dev Jaanu
  * Handles activation, command registration, and workspace management
  */
 
@@ -21,8 +21,8 @@ let logger;
  * Called when the extension is activated
  */
 async function activate(context) {
-	logger = new Logger('DevCaptain');
-	logger.info('Activating Dev Captain extension...');
+	logger = new Logger('DevJaanu');
+	logger.info('Activating Dev Jaanu extension...');
 
 	try {
 		// Initialize core components
@@ -35,13 +35,13 @@ async function activate(context) {
 		if (!workspaceFolders) {
 			logger.warn('No workspace folder found');
 			vscode.window.showWarningMessage(
-				'Dev Captain requires an open workspace folder to function properly.'
+				'Dev Jaanu requires an open workspace folder to function properly.'
 			);
 			return;
 		}
 
 		// Initialize workspace if configured
-		const config = vscode.workspace.getConfiguration('dev-captain');
+		const config = vscode.workspace.getConfiguration('dev-jaanu');
 		if (config.get('autoInitialize', true)) {
 			await initializeWorkspaceIfNeeded();
 		}
@@ -55,14 +55,14 @@ async function activate(context) {
 		// Initialize AI assistant integration
 		await aiIntegration.initialize();
 
-		logger.info('Dev Captain extension activated successfully');
+		logger.info('Dev Jaanu extension activated successfully');
 		vscode.window.showInformationMessage(
-			'Dev Captain is ready! Use Ctrl+Shift+P and search for "Dev Captain" commands.'
+			'Dev Jaanu is ready! Use Ctrl+Shift+P and search for "Dev Jaanu" commands.'
 		);
 	} catch (error) {
-		logger.error('Failed to activate Dev Captain:', error);
+		logger.error('Failed to activate Dev Jaanu:', error);
 		vscode.window.showErrorMessage(
-			`Failed to activate Dev Captain: ${error.message}`
+			`Failed to activate Dev Jaanu: ${error.message}`
 		);
 	}
 }
@@ -74,61 +74,61 @@ function registerCommands(context) {
 	const commands = [
 		// Project Setup & Analysis
 		{
-			command: 'dev-captain.initialize',
+			command: 'dj.initialize',
 			handler: handleInitialize,
 		},
 		{
-			command: 'dev-captain.analyze',
+			command: 'dj.analyze',
 			handler: handleAnalyze,
 		},
 		{
-			command: 'dev-captain.setup-docs',
+			command: 'dj.setup-docs',
 			handler: handleSetupDocs,
 		},
 
 		// Requirements & Planning
 		{
-			command: 'dev-captain.create-spec',
+			command: 'dj.create-spec',
 			handler: handleCreateSpec,
 		},
 		{
-			command: 'dev-captain.create-adr',
+			command: 'dj.create-adr',
 			handler: handleCreateADR,
 		},
 		{
-			command: 'dev-captain.create-stories',
+			command: 'dj.create-stories',
 			handler: handleCreateStories,
 		},
 		{
-			command: 'dev-captain.research',
+			command: 'dj.research',
 			handler: handleResearch,
 		},
 
 		// Implementation
 		{
-			command: 'dev-captain.implement',
+			command: 'dj.implement',
 			handler: handleImplement,
 		},
 		{
-			command: 'dev-captain.focus',
+			command: 'dj.focus',
 			handler: handleFocus,
 		},
 		{
-			command: 'dev-captain.review',
+			command: 'dj.review',
 			handler: handleReview,
 		},
 
 		// Management
 		{
-			command: 'dev-captain.status',
+			command: 'dj.status',
 			handler: handleStatus,
 		},
 		{
-			command: 'dev-captain.sync-issues',
+			command: 'dj.sync-issues',
 			handler: handleSyncIssues,
 		},
 		{
-			command: 'dev-captain.update-roadmap',
+			command: 'dj.update-roadmap',
 			handler: handleUpdateRoadmap,
 		},
 	];
@@ -145,13 +145,12 @@ function registerCommands(context) {
  * Set up workspace file watchers
  */
 function setupWorkspaceWatchers(context) {
-	// Watch for changes to Dev Captain configuration files
-	const watcher = vscode.workspace.createFileSystemWatcher(
-		'**/.dev-captain/**/*'
-	);
+	// Watch for changes to Dev Jaanu configuration files
+	const watcher =
+		vscode.workspace.createFileSystemWatcher('**/.dev-jaanu/**/*');
 
 	watcher.onDidChange(async (uri) => {
-		logger.debug(`Dev Captain file changed: ${uri.fsPath}`);
+		logger.debug(`Dev Jaanu file changed: ${uri.fsPath}`);
 		// Handle configuration changes
 		await workspaceManager.handleConfigChange(uri.fsPath);
 	});
@@ -164,10 +163,10 @@ function setupWorkspaceWatchers(context) {
  */
 async function initializeWorkspaceIfNeeded() {
 	const workspaceRoot = vscode.workspace.workspaceFolders[0].uri.fsPath;
-	const captainDir = path.join(workspaceRoot, '.dev-captain');
+	const captainDir = path.join(workspaceRoot, '.dj');
 
 	if (!(await fs.pathExists(captainDir))) {
-		logger.info('Auto-initializing Dev Captain workspace...');
+		logger.info('Auto-initializing Dev Jaanu workspace...');
 		await workspaceManager.initialize(workspaceRoot);
 	}
 }
@@ -181,7 +180,7 @@ async function handleInitialize() {
 		const result = await vscode.window.withProgress(
 			{
 				location: vscode.ProgressLocation.Notification,
-				title: 'Initializing Dev Captain',
+				title: 'Initializing Dev Jaanu',
 				cancellable: false,
 			},
 			async (progress) => {
@@ -195,10 +194,10 @@ async function handleInitialize() {
 
 		if (result.success) {
 			vscode.window.showInformationMessage(
-				'Dev Captain initialized successfully!'
+				'Dev Jaanu initialized successfully!'
 			);
 			// Open the main documentation file
-			const docPath = path.join(workspaceRoot, '.dev-captain', 'dc.md');
+			const docPath = path.join(workspaceRoot, '.dev-jaanu', 'dj.md');
 			if (await fs.pathExists(docPath)) {
 				const doc = await vscode.workspace.openTextDocument(docPath);
 				await vscode.window.showTextDocument(doc);
@@ -349,13 +348,13 @@ async function showNotImplemented(commandName) {
  * Extension deactivation function
  */
 function deactivate() {
-	logger.info('Deactivating Dev Captain extension...');
+	logger.info('Deactivating Dev Jaanu extension...');
 
 	if (aiIntegration) {
 		aiIntegration.cleanup();
 	}
 
-	logger.info('Dev Captain extension deactivated');
+	logger.info('Dev Jaanu extension deactivated');
 }
 
 module.exports = {
