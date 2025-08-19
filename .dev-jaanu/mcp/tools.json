@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "dev_captain_execute",
+      "description": "Execute Dev Jaanu workflows",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Command to execute"
+          },
+          "params": {
+            "type": "object",
+            "description": "Command parameters"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "dev_captain_status",
+      "description": "Get Dev Jaanu project status",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "servers": []
+}

@@ -2,6 +2,7 @@ const { Logger } = require('./logger');
 const { InitializeWorkflow } = require('../workflows/initialize');
 const { AnalyzeWorkflow } = require('../workflows/analyze');
 const { CreateSpecWorkflow } = require('../workflows/createSpec');
+const { CreateTodosWorkflow } = require('../workflows/createTodos');
 const { StatusWorkflow } = require('../workflows/status');
 const { ImplementWorkflow } = require('../workflows/implement');
 
@@ -27,6 +28,7 @@ class Commander {
 			new InitializeWorkflow(this.workspaceManager),
 			new AnalyzeWorkflow(this.workspaceManager),
 			new CreateSpecWorkflow(this.workspaceManager),
+			new CreateTodosWorkflow(this.workspaceManager),
 			new StatusWorkflow(this.workspaceManager),
 			new ImplementWorkflow(this.workspaceManager),
 		];

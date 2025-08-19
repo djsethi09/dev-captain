@@ -96,6 +96,17 @@ program
 		});
 	});
 
+// Create todos command
+program
+	.command('create-todos <specId>')
+	.description('Extract and create todos from existing specification')
+	.action(async (specId, options) => {
+		await handleCommand('create-todos', {
+			specId,
+			workspaceRoot: getWorkspaceRoot(options),
+		});
+	});
+
 // Status command
 program
 	.command('status')
@@ -245,6 +256,31 @@ async function displayResult(commandName, data) {
 		case 'create-spec':
 			console.log(chalk.green(`\\n📋 Specification created: ${data.specId}`));
 			console.log(chalk.blue(`📄 File: ${data.fileName}`));
+
+			// Display todo instructions if available
+			if (data.todoInstructions) {
+				console.log(chalk.cyan('\\n' + data.todoInstructions));
+			}
+			break;
+
+		case 'create-todos':
+			if (data.status === 'created') {
+				console.log(chalk.green(`\\n✅ ${data.message}`));
+				console.log(chalk.blue(`📄 From spec: ${data.specFile}`));
+				console.log(
+					chalk.cyan(`🔄 ${data.todosCount} todos created in ${data.editor}`)
+				);
+			} else if (data.status === 'no-todos') {
+				console.log(chalk.yellow(`\\n⚠️  ${data.message}`));
+				console.log(chalk.blue(`📄 Checked file: ${data.filePath}`));
+			} else if (data.status === 'manual') {
+				console.log(chalk.yellow(`\\n🔄 Manual todo creation required`));
+				console.log(chalk.blue(`📄 From spec: ${data.specFile}`));
+				console.log(chalk.cyan(`📝 Found ${data.todosCount} todos`));
+				if (data.instructions) {
+					console.log(chalk.cyan('\\n' + data.instructions));
+				}
+			}
 			break;
 
 		case 'status':
