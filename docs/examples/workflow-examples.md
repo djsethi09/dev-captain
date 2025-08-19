@@ -209,6 +209,11 @@ dj list-specs
 dj status --sections=specs,progress
 ```
 
+#### 7. Integration with Tools
+
+- For Cursor: Add todos using the `to_do` command or integration.
+- For Cline: Track progress using the `track_progress` command or integration.
+
 ## Example 4: Code Quality Improvement
 
 ### Scenario

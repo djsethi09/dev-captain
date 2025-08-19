@@ -1,0 +1,66 @@
+version: 1.0.0
+created: 2025-08-18T23:54:55.048Z
+project:
+  name: cline-captain
+  id: aa05ab94-3e7b-43c0-ab6b-d6df5215ad0f
+  type: nodejs
+  languages: &a1
+    - JavaScript
+  frameworks: &a2 []
+  packageManager: npm
+  analysis:
+    projectType: nodejs
+    languages: *a1
+    frameworks: *a2
+    packageManager: npm
+    hasTests: true
+    hasCI: false
+    fileCount: 41
+    directories:
+      - .dev-jaanu
+      - .git
+      - .gitignore
+      - LICENSE
+      - PROJECT_SUMMARY.md
+      - README.md
+      - bin
+      - docs
+      - extension.js
+      - mcp
+      - node_modules
+      - package-lock.json
+      - package.json
+      - scripts
+      - src
+      - test-dev-captain.sh
+      - tests
+      - vitest.config.js
+    mainFiles: []
+    analyzedAt: 2025-08-18T23:54:55.063Z
+workflows:
+  enabled:
+    - initialize
+    - analyze
+    - create-spec
+    - implement
+    - status
+  default: analyze
+integrations:
+  ai:
+    enabled: true
+    mcpEnabled: true
+    autoRegisterTools: true
+  vscode:
+    enabled: true
+    showNotifications: true
+    autoOpenDocs: true
+directories:
+  specs: specs
+  docs: docs
+  research: research
+  adrs: decision-records
+  workflows: workflows
+templates:
+  spec: templates/specs/default.md
+  adr: templates/adrs/default.md
+  research: templates/docs/research.md
